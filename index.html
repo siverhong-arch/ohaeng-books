@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오행책방 · 내 사주로 읽는 일과 돈</title>
+<meta name="description" content="이직할까, 버틸까. 생년월일만 넣으면 내 사주 한 장이 바로. 직업·재물운 × MBTI 맞춤 사주 리포트, 오행책방.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오행책방">
+<meta property="og:title" content="오행책방 · 내 사주로 읽는 일과 돈">
+<meta property="og:description" content="이직할까, 버틸까. 무료 사주 한 장부터, 고민을 담은 맞춤 사주 리포트까지.">
+<meta property="og:url" content="https://siverhong-arch.github.io/ohaeng-books/">
+<meta property="og:image" content="https://siverhong-arch.github.io/ohaeng-books/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23c8321f'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='serif' font-weight='700'%3E五%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 믿음직한 동네 명리 서재. 과장 없이 단정하게.
+   IDEA: 붓으로 적은 사주 명식표와 붉은 낙관(도장).
+   PICTURE: 첫 화면의 무료 계산기 — 네 기둥 명식표가 크게 그려짐.
+   COLOUR/TYPE: 흰 종이, 먹색, 낙관 주홍 한 가지, 오행 다섯 색은 글자에만. Gowun Batang 제목 + Noto Sans KR 본문.
+   LAYOUT: 머리말 → 계산기와 명식표 → 상품 → 진행 방법 → 신청서 → 안내 → 바닥글. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--paper:light-dark(#f6f5f2,#1d1d20);--ink:light-dark(#1b1b1f,#ecebe7);--mute:light-dark(#62626a,#a3a3ab);--line:light-dark(#e2e0da,#33333a);--seal:light-dark(#c8321f,#ef5a43);--wood:light-dark(#2f7a4f,#5cc08a);--fire:light-dark(#c8321f,#ef6a55);--earth:light-dark(#a9741c,#d9a548);--metal:light-dark(#6b7280,#c4c8d0);--water:light-dark(#1f4f8f,#6d9be0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Gowun Batang",serif;font-weight:700}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h3{font-size:20px;margin:0}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--paper)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pillar{animation:none!important}}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;margin-right:auto}
+.seal{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--seal);color:#fff;border-radius:6px;font-family:"Gowun Batang",serif;font-size:15px;line-height:1;transform:rotate(-4deg)}
+.nav a.l{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 2px}
+.nav a.l:hover{color:var(--ink)}
+.lead{color:var(--mute);font-size:17px;max-width:34em}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 6px}
+input,select,textarea{width:100%;font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--seal) 55%,transparent);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--ink);font-size:15px}
+.chk input{width:20px;height:20px;min-height:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn.full{width:100%;margin-top:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px)}
+.alt .card{background:var(--bg)}
+.chart{position:relative;background:var(--paper);border-radius:18px;padding:clamp(16px,3vw,30px);min-height:420px}
+.chart .stamp{position:absolute;right:18px;top:16px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,14px);margin:18px 0 8px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px 12px;animation:rise .5s ease both}
+.pillar:nth-child(2){animation-delay:.06s}.pillar:nth-child(3){animation-delay:.12s}.pillar:nth-child(4){animation-delay:.18s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pillar.me{border-color:var(--seal);box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 30%,transparent)}
+.pl{font-size:13px;color:var(--mute)}
+.hz{font-family:"Gowun Batang",serif;font-size:clamp(38px,6.5vw,64px);line-height:1.1;font-weight:700}
+.hg{font-size:13px;color:var(--mute)}
+.w0{color:var(--wood)}.w1{color:var(--fire)}.w2{color:var(--earth)}.w3{color:var(--metal)}.w4{color:var(--water)}
+.b0{background:var(--wood)}.b1{background:var(--fire)}.b2{background:var(--earth)}.b3{background:var(--metal)}.b4{background:var(--water)}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;align-items:center;gap:10px;font-size:14px}
+.track{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .5s}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.empty{display:grid;place-items:center;min-height:360px;text-align:center;color:var(--mute)}
+.ilgan{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
+.prod{display:flex;flex-direction:column;gap:8px}
+.prod.main{border:2px solid var(--seal)}
+.tag{align-self:flex-start;font-size:13px;color:var(--seal);font-weight:700}
+.meta{font-size:14px;color:var(--mute)}
+.price{font-family:"Gowun Batang",serif;font-size:28px;font-weight:700;white-space:nowrap;margin-top:auto}
+.price s{font-size:16px;color:var(--mute);font-weight:400;margin-right:6px}
+.prod ul{margin:0;padding-left:18px;font-size:15px}
+.prod .btn{margin-top:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:2px solid var(--ink);padding-top:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.order{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:20px}
+@media(max-width:860px){.order{grid-template-columns:minmax(0,1fr)}}
+.sum{position:sticky;top:84px}
+.sum pre{white-space:pre-wrap;font:14px/1.7 "Noto Sans KR",sans-serif;background:var(--paper);border-radius:12px;padding:14px;margin:12px 0;max-height:420px;overflow:auto}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+.total b{font-family:"Gowun Batang",serif;font-size:30px;white-space:nowrap}
+.bank{background:var(--paper);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:10px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.msg{min-height:22px;font-size:14px;color:var(--seal);margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:10px 0 0;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+  <a class="brand serif" href="#top"><span class="seal">五</span>오행책방</a>
+  <a class="l" href="#free">무료 사주</a><a class="l" href="#products">상품</a><a class="l" href="#how">진행 방법</a><a class="l" href="#apply">신청하기</a>
+</nav></header>
+
+<main id="top">
+<section class="band" id="free"><div class="wrap hero">
+  <div>
+    <h1>이직할까, 버틸까.<br>내 사주로 타이밍부터</h1>
+    <p class="lead">생년월일만 넣으면 나의 여덟 글자와 오행 분포를 바로 보여 드려요. 가입도 결제도 필요 없습니다. 일과 돈의 흐름이 더 궁금해지면, 그때 한 권의 책처럼 읽는 맞춤 리포트를 신청하세요.</p>
+    <form id="calc">
+      <label for="c-name">이름 (선택)</label>
+      <input id="c-name" placeholder="홍길동" autocomplete="name">
+      <div class="row">
+        <div><label for="c-date">생년월일 (양력)</label><input id="c-date" type="date" required min="1930-01-01" max="2030-12-31" value="1985-05-15"></div>
+        <div><label for="c-time">태어난 시간</label><input id="c-time" type="time" value="09:30"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="c-notime"> 태어난 시간을 몰라요</label>
+      <button class="btn full" type="submit">내 사주 보기</button>
+      <p class="note" style="margin-top:10px">음력 생일이라면 양력으로 바꿔 넣어 주세요. 유료 풀이에서는 음력 그대로 받아 계산합니다.</p>
+    </form>
+  </div>
+  <div class="chart" id="chart" aria-live="polite">
+    <div class="empty"><div><span class="seal" style="width:56px;height:56px;font-size:26px">五</span><p style="margin-top:14px">왼쪽에 생년월일을 넣으면<br>이곳에 사주 명식이 펼쳐집니다.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="products"><div class="wrap">
+  <h2>필요한 만큼 골라 보세요</h2>
+  <p class="lead">모든 풀이는 한 사람의 명식 전체를 보고 새로 씁니다. 신청서에 적어 주신 고민은 조언에 꼭 반영해요.</p>
+  <div class="grid3" id="plist"></div>
+  <div class="opts"><span>가족 3인 이상 함께 신청하면 1인당 20% 할인</span><span>고민 질문 추가 1개당 3,000원</span></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>신청부터 받기까지</h2>
+  <div class="steps">
+    <div class="step"><h3>신청서 작성</h3><p>아래 신청서에 생년월일·시간·고민을 적고, 완성된 내용을 복사해 보내 주세요. 3분이면 됩니다.</p></div>
+    <div class="step"><h3>입금</h3><p>카카오페이 송금이나 계좌이체로 보내 주세요. 입금자명이 신청자와 다르면 신청서에 따로 적어 주세요.</p></div>
+    <div class="step"><h3>풀이 작성</h3><p>입금이 확인되면 순서대로 명식을 계산하고, 만세력으로 한 번 더 대조한 뒤 풀이를 씁니다.</p></div>
+    <div class="step"><h3>PDF 받기</h3><p>입금 확인 후 24시간 안에 이메일로 PDF를 보내 드려요. 휴대폰에서도 편하게 읽을 수 있게 만듭니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="apply"><div class="wrap">
+  <h2>신청서</h2>
+  <p class="lead">작성하면 오른쪽에 신청 내용이 정리됩니다. 복사해서 당근 채팅이나 문자로 보내 주세요.</p>
+  <div class="order">
+    <form class="card" id="of">
+      <label for="o-prod">상품</label>
+      <select id="o-prod"></select>
+      <div class="row">
+        <div><label for="o-name">이름</label><input id="o-name" required placeholder="홍길동"></div>
+        <div><label for="o-sex">성별</label><select id="o-sex"><option value="">선택</option><option>여성</option><option>남성</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="o-cal">양력 / 음력</label><select id="o-cal"><option>양력</option><option>음력</option><option>음력(윤달)</option></select></div>
+        <div><label for="o-date">생년월일</label><input id="o-date" type="date" min="1930-01-01" max="2030-12-31"></div>
+      </div>
+      <div class="row">
+        <div><label for="o-time">태어난 시간</label><input id="o-time" type="time"></div>
+        <div><label for="o-mbti">MBTI (선택)</label><select id="o-mbti"><option value="">모름 / 안 함</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="o-notime"> 태어난 시간을 몰라요</label>
+      <div id="o-partner-box" hidden>
+        <label for="o-partner">함께 볼 분 정보 (궁합·가족)</label>
+        <textarea id="o-partner" placeholder="예) 김영희 / 여성 / 양력 1987-03-02 / 오후 2시경&#10;한 줄에 한 분씩 적어 주세요."></textarea>
+      </div>
+      <label for="o-worry">지금 가장 궁금하거나 고민되는 것</label>
+      <textarea id="o-worry" placeholder="예) 내년에 이직을 해도 될지, 어떤 일이 맞는지 궁금해요."></textarea>
+      <div class="row">
+        <div><label for="o-extra">고민 질문 추가</label><select id="o-extra"><option value="0">추가 안 함</option><option value="1">1개 (+3,000원)</option><option value="2">2개 (+6,000원)</option><option value="3">3개 (+9,000원)</option></select></div>
+        <div><label for="o-people">인원 (본인 포함)</label><input id="o-people" type="number" min="1" max="8" value="1" inputmode="numeric"></div>
+      </div>
+      <div class="row">
+        <div><label for="o-mail">PDF 받을 이메일</label><input id="o-mail" type="email" placeholder="name@example.com" autocomplete="email"></div>
+        <div><label for="o-payer">입금자명</label><input id="o-payer" placeholder="신청자와 같으면 비워 두세요"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="o-coupon"> 당근 단골이에요 (주력 상품 3,000원 할인)</label>
+      <label class="chk"><input type="checkbox" id="o-agree"> 풀이 작성이 시작된 뒤에는 환불이 어렵다는 점을 확인했어요</label>
+    </form>
+    <aside class="card sum">
+      <h3>신청 내용</h3>
+      <pre id="o-sum"></pre>
+      <div class="total"><span>입금하실 금액</span><b id="o-total">0원</b></div>
+      <div class="bank" id="o-bank"></div>
+      <div class="btns"><button class="btn red" id="o-copy" type="button">신청 내용 복사</button><a class="btn ghost" id="o-sms" href="#">문자로 보내기</a></div>
+      <div class="msg" id="o-msg"></div>
+      <p class="note" id="o-contact"></p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap" style="max-width:820px">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>태어난 시간을 몰라도 되나요?</summary><p>네. 시주를 뺀 여섯 글자로 풀이합니다. 시간을 알면 성향과 말년운을 더 자세히 볼 수 있어요. 대략적인 시간대만 알아도 적어 주세요.</p></details>
+  <details><summary>음력 생일만 알아요.</summary><p>신청서에서 음력을 고르고 그대로 적어 주시면 됩니다. 윤달이면 음력(윤달)을 골라 주세요. 무료 계산기는 양력만 받습니다.</p></details>
+  <details><summary>시간은 어떻게 계산하나요?</summary><p>한국 표준시와 실제 태양 시간의 차이를 반영해 30분을 보정합니다. 그래서 밤 11시 30분 이후 출생은 다음 날의 자시로 봅니다. 1987·1988년 등 서머타임 시기 출생은 유료 풀이에서 따로 보정해 드려요.</p></details>
+  <details><summary>다른 사람과 같은 내용이 나오지 않나요?</summary><p>미리 써 둔 문장을 끼워 맞추지 않고, 명식 전체와 오행 비율, 대운이 바뀌는 나이, 적어 주신 고민을 근거로 한 분씩 새로 씁니다.</p></details>
+  <details><summary>환불되나요?</summary><p>풀이 작성을 시작하기 전에는 전액 환불해 드립니다. 작성이 시작된 뒤에는 환불이 어려워요.</p></details>
+  <details><summary>사주로 미래가 정해지나요?</summary><p>사주명리는 과학적으로 검증된 이론이 아닙니다. 자신을 돌아보는 참고 자료로 즐겨 주세요. 건강·법률·투자 판단은 꼭 전문가와 상의하시기 바랍니다.</p></details>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+/* ===== 운영 정보: 여기만 바꾸면 됩니다 ===== */
+const CONFIG = {
+  brand: "오행책방",
+  bank: "○○은행 000-0000-0000-00",
+  holder: "김○○",
+  phone: "010-0000-0000",
+  email: "sample@example.com",
+  kakaopay: "",  // 카카오페이 송금코드 링크 (https://qr.kakaopay.com/...)
+  sample: true   // 실제 정보로 바꾼 뒤 false로
+};
+const PRODUCTS = [
+  {id:"free", tier:"무료", name:"내 사주 한 장 카드", pages:"이미지 1장", price:0, items:["여덟 글자 명식","오행 분포","일간 성향 한 줄"], free:true},
+  {id:"taste", tier:"입문", name:"2027 신년운세 맛보기", pages:"PDF 10장", price:4900, items:["정미년 총운","상반기·하반기 흐름","한 줄 조언"]},
+  {id:"year", tier:"시즌", name:"2027 신년운세 정식", pages:"PDF 25장", price:9900, items:["총운과 재물·관계·건강","12개월 월별 운세","미리 알아 두면 좋은 달"]},
+  {id:"job", tier:"주력 · 가장 많이 신청", name:"직업·재물운 사주 × MBTI", pages:"PDF 40장", price:14900, coupon:3000, main:true, items:["타고난 적성과 강점","이직·전환에 좋은 시기","재물이 모이는 방식","MBTI와 겹쳐 본 일하는 스타일"]},
+  {id:"match", tier:"관계", name:"궁합 (연인·부부)", pages:"PDF 30장", price:16900, people:2, items:["두 사람의 오행 균형","잘 맞는 점, 부딪히는 점","함께 좋은 시기"]},
+  {id:"full", tier:"프리미엄", name:"평생 사주 종합 + 고민 3개 답변", pages:"PDF 60장", price:29900, items:["명식 전체 해설","10년 단위 대운 흐름","직업·재물·관계·건강","적어 주신 고민 3개 답변"]}
+];
+const won = n => n.toLocaleString("ko-KR") + "원";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+/* ===== 상품 목록 ===== */
+$("plist").innerHTML = PRODUCTS.map(p => `
+  <article class="card prod${p.main?" main":""}">
+    <span class="tag">${esc(p.tier)}</span>
+    <h3>${esc(p.name)}</h3>
+    <span class="meta">${esc(p.pages)}${p.people?" · 2인 기준":""}</span>
+    <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+    <div class="price">${p.free?"무료":p.coupon?`<s>${won(p.price)}</s>${won(p.price-p.coupon)}`:won(p.price)}</div>
+    ${p.coupon?`<span class="meta">단골 쿠폰 적용가 · 정가 ${won(p.price)}</span>`:""}
+    <a class="btn ${p.main?"red":"ghost"}" href="${p.free?"#free":"#apply"}" data-pick="${p.id}">${p.free?"지금 바로 보기":"이 상품 신청"}</a>
+  </article>`).join("");
+
+/* ===== 사주 계산 ===== */
+const GAN="甲乙丙丁戊己庚辛壬癸", GANK="갑을병정무기경신임계";
+const JI="子丑寅卯辰巳午未申酉戌亥", JIK="자축인묘진사오미신유술해";
+const GAN_EL=[0,0,1,1,2,2,3,3,4,4], JI_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const EL=["목(木)","화(火)","토(土)","금(金)","수(水)"];
+const ILGAN=[
+ ["곧게 뻗는 큰 나무","시작하고 이끄는 힘이 강합니다. 한번 정한 방향은 쉽게 꺾지 않아요."],
+ ["바람에 휘어도 꺾이지 않는 풀꽃","유연하고 적응이 빠릅니다. 사람과 사람을 잇는 데 재주가 있어요."],
+ ["하늘 높이 뜬 태양","밝고 솔직합니다. 앞에 나설 때 더 빛나는 사람이에요."],
+ ["밤을 밝히는 등불","섬세하고 따뜻합니다. 가까운 사람을 오래 비추는 힘이 있어요."],
+ ["넓고 묵직한 산","믿음직하고 흔들림이 적습니다. 모임의 중심을 잡는 역할이 잘 맞아요."],
+ ["씨앗을 품은 밭","실속 있고 꼼꼼합니다. 사람과 일을 길러 내는 데 강해요."],
+ ["다듬기 전의 단단한 바위","결단이 빠르고 의리를 중시합니다. 맺고 끊음이 분명해요."],
+ ["빛나는 보석","감각이 예리하고 완성도를 따집니다. 작은 차이를 알아보는 눈이 있어요."],
+ ["멀리 흐르는 큰 강","생각의 폭이 넓고 흐름을 읽습니다. 머무르기보다 움직일 때 살아나요."],
+ ["조용히 스며드는 이슬비","겉은 차분하지만 직관과 지혜가 깊습니다. 남이 놓친 것을 먼저 알아채요."]
+];
+const sunLon = jd => { // 태양 시황경 (Meeus 저정밀식)
+  const T=(jd-2451545)/36525, r=Math.PI/180;
+  const L0=280.46646+36000.76983*T+0.0003032*T*T, M=(357.52911+35999.05029*T-0.0001537*T*T)*r;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M)+(0.019993-0.000101*T)*Math.sin(2*M)+0.000289*Math.sin(3*M);
+  const lon=L0+C-0.00569-0.00478*Math.sin((125.04-1934.136*T)*r);
+  return ((lon%360)+360)%360;
+};
+function saju(dateStr, timeStr){
+  const [y,m,d]=dateStr.split("-").map(Number);
+  const hasTime=!!timeStr; const [hh,mm]=hasTime?timeStr.split(":").map(Number):[12,0];
+  const utc=Date.UTC(y,m-1,d,hh-9,mm); const jd=utc/864e5+2440587.5;
+  const lon=sunLon(jd);
+  let yy=y; if(m<=2 && lon>=270 && lon<315) yy=y-1;           // 입춘 전이면 전년도
+  const yIdx=((yy-4)%60+60)%60, yS=yIdx%10;
+  const mNo=Math.floor(((lon-315+360)%360)/30);                // 0=寅월
+  const mS=(yS*2+2+mNo)%10, mB=(mNo+2)%12;
+  let dayShift=0, hB=null, hS=null;
+  if(hasTime){ const t=hh*60+mm-30; const tt=(t+1440)%1440; if(t>=23*60) dayShift=1; hB=Math.floor((Math.floor(tt/60)+1)/2)%12; }
+  const jdn=Date.UTC(y,m-1,d)/864e5+2440588+dayShift;
+  const dIdx=((jdn+49)%60+60)%60, dS=dIdx%10, dB=dIdx%12;
+  if(hasTime) hS=(dS*2+hB)%10;
+  const P=[hasTime?[hS,hB]:null,[dS,dB],[mS,mB],[yS,yIdx%12]];
+  const cnt=[0,0,0,0,0]; P.forEach(p=>{if(p){cnt[GAN_EL[p[0]]]++;cnt[JI_EL[p[1]]]++;}});
+  return {P,cnt,dS};
+}
+function drawChart(name, dateStr, timeStr){
+  const r=saju(dateStr,timeStr), labels=["시주","일주","월주","연주"];
+  const total=r.cnt.reduce((a,b)=>a+b,0), max=Math.max(...r.cnt);
+  const missing=r.cnt.map((c,i)=>c===0?EL[i]:null).filter(Boolean);
+  const strong=r.cnt.map((c,i)=>c===max?EL[i]:null).filter(Boolean);
+  const [tit,desc]=ILGAN[r.dS];
+  $("chart").innerHTML=`
+    <span class="seal stamp">五</span>
+    <div class="pl">${esc(name||"나")}의 사주 명식 · ${esc(dateStr.replace(/-/g,"."))}${timeStr?" "+esc(timeStr):" · 시간 모름"}</div>
+    <div class="pillars">${r.P.map((p,i)=>p?`
+      <div class="pillar${i===1?" me":""}"><div class="pl">${labels[i]}${i===1?" · 나":""}</div>
+        <div class="hz w${GAN_EL[p[0]]}">${GAN[p[0]]}</div><div class="hg">${GANK[p[0]]} · ${EL[GAN_EL[p[0]]].slice(0,1)}</div>
+        <div class="hz w${JI_EL[p[1]]}" style="margin-top:4px">${JI[p[1]]}</div><div class="hg">${JIK[p[1]]} · ${EL[JI_EL[p[1]]].slice(0,1)}</div>
+      </div>`:`<div class="pillar"><div class="pl">${labels[i]}</div><div class="hz" style="color:var(--line)">?</div><div class="hg">시간 모름</div><div class="hz" style="color:var(--line);margin-top:4px">?</div><div class="hg">&nbsp;</div></div>`).join("")}</div>
+    <div class="bars">${r.cnt.map((c,i)=>`<div class="bar"><span class="w${i}">${EL[i].slice(0,1)}</span><div class="track"><div class="fill b${i}" style="width:${total?c/total*100:0}%"></div></div><b>${c}</b></div>`).join("")}</div>
+    <div class="ilgan">
+      <p class="serif" style="font-size:20px;margin-bottom:4px">${GANK[r.dS]}${EL[GAN_EL[r.dS]].slice(0,1)} 일간 · ${tit}</p>
+      <p>${desc}</p>
+      <p class="meta">가장 많은 기운은 ${strong.join(", ")}${missing.length?`, 비어 있는 기운은 ${missing.join(", ")}이에요.`:"이고, 다섯 기운이 모두 들어 있어요."} 이 균형이 일과 돈, 관계에서 어떻게 드러나는지는 유료 풀이에서 자세히 짚어 드립니다.</p>
+      <a class="btn red" href="#apply" data-pick="job" data-fill="1">이 정보로 자세한 풀이 신청</a>
+    </div>`;
+}
+$("c-notime").addEventListener("change",e=>{$("c-time").disabled=e.target.checked;});
+$("calc").addEventListener("submit",e=>{
+  e.preventDefault(); const d=$("c-date").value; if(!d) return;
+  drawChart($("c-name").value.trim(), d, $("c-notime").checked?"":$("c-time").value);
+  try{localStorage.setItem("saju-last",JSON.stringify({n:$("c-name").value,d,t:$("c-time").value,x:$("c-notime").checked}));}catch(_){}
+});
+
+/* ===== 신청서 ===== */
+const MBTI="ISTJ ISFJ INFJ INTJ ISTP ISFP INFP INTP ESTP ESFP ENFP ENTP ESTJ ESFJ ENFJ ENTJ".split(" ");
+$("o-mbti").innerHTML+=MBTI.map(t=>`<option>${t}</option>`).join("");
+$("o-prod").innerHTML=PRODUCTS.filter(p=>!p.free).map(p=>`<option value="${p.id}">${esc(p.name)} · ${won(p.price)}</option>`).join("");
+$("o-prod").value="job";
+$("o-bank").innerHTML=`입금 계좌 <b>${esc(CONFIG.bank)}</b> (예금주 ${esc(CONFIG.holder)})${CONFIG.sample?'<div class="note">계좌·연락처는 예시입니다.</div>':""}
+  <a class="btn full" id="o-kpay" href="${esc(CONFIG.kakaopay||"#apply")}" style="background:#fee500;border-color:#fee500;color:#191919;margin-top:10px">카카오페이로 송금하기</a>
+  <div class="note" style="margin-top:6px">카카오페이 화면에서 위 금액을 직접 입력해 주세요. 계좌이체도 똑같이 받습니다.</div>`;
+if(!CONFIG.kakaopay) $("o-kpay").addEventListener("click",e=>{e.preventDefault();$("o-msg").textContent="카카오페이 송금 링크를 준비 중이에요. 지금은 계좌이체로 부탁드려요.";});
+$("o-contact").textContent=`문자 ${CONFIG.phone} · 이메일 ${CONFIG.email}`;
+$("foot").innerHTML=`<p class="serif" style="font-size:18px;color:var(--ink)">${esc(CONFIG.brand)}</p><p>문의 ${esc(CONFIG.phone)} · ${esc(CONFIG.email)}</p><p>사주 풀이는 재미와 자기 성찰을 위한 참고 자료이며, 의료·법률·투자 조언이 아닙니다.</p>`;
+
+function calcOrder(){
+  const p=PRODUCTS.find(x=>x.id===$("o-prod").value);
+  const people=Math.max(1,Math.min(8,parseInt($("o-people").value)||1));
+  const extra=+$("o-extra").value, coupon=$("o-coupon").checked&&p.coupon?p.coupon:0;
+  let base, note=[];
+  if(p.people){ base=p.price*Math.max(1,Math.ceil(people/2)); }
+  else if(people>=3){ base=Math.round(p.price*0.8/100)*100*people; note.push(`가족 ${people}인 20% 할인`); }
+  else base=p.price*people;
+  if(coupon) note.push(`단골 쿠폰 -${won(coupon)}`);
+  if(extra) note.push(`고민 질문 ${extra}개 +${won(extra*3000)}`);
+  return {p,people,extra,total:base-coupon+extra*3000,note};
+}
+function render(){
+  const o=calcOrder();
+  $("o-partner-box").hidden=!(o.p.people||o.people>1);
+  $("o-time").disabled=$("o-notime").checked;
+  const v=id=>$(id).value.trim();
+  const lines=[
+    `[${CONFIG.brand} 신청서]`,
+    `상품: ${o.p.name}`,
+    `이름: ${v("o-name")||"(미입력)"} / ${v("o-sex")||"성별 미입력"}`,
+    `생년월일: ${v("o-cal")} ${v("o-date")||"(미입력)"}`,
+    `태어난 시간: ${$("o-notime").checked?"모름":(v("o-time")||"(미입력)")}`,
+    v("o-mbti")?`MBTI: ${v("o-mbti")}`:null,
+    o.people>1?`인원: ${o.people}명`:null,
+    v("o-partner")&&!$("o-partner-box").hidden?`함께 볼 분:\n${v("o-partner")}`:null,
+    `고민: ${v("o-worry")||"(없음)"}`,
+    `이메일: ${v("o-mail")||"(미입력)"}`,
+    `입금자명: ${v("o-payer")||v("o-name")||"(미입력)"}`,
+    o.note.length?`적용: ${o.note.join(", ")}`:null,
+    `입금 금액: ${won(o.total)}`,
+    `환불 규정 확인: ${$("o-agree").checked?"예":"아니오"}`
+  ].filter(Boolean).join("\n");
+  $("o-sum").textContent=lines;
+  $("o-total").textContent=won(o.total);
+  $("o-sms").href=`sms:${CONFIG.phone.replace(/-/g,"")}?body=${encodeURIComponent(lines)}`;
+  try{localStorage.setItem("saju-order",JSON.stringify(["o-prod","o-name","o-sex","o-cal","o-date","o-time","o-mbti","o-partner","o-worry","o-extra","o-people","o-mail","o-payer"].map(id=>[id,$(id).value])));}catch(_){}
+  return lines;
+}
+$("of").addEventListener("input",render);
+$("of").addEventListener("change",render);
+$("of").addEventListener("submit",e=>e.preventDefault());
+$("o-copy").addEventListener("click",async()=>{
+  const miss=[["o-name","이름"],["o-sex","성별"],["o-date","생년월일"],["o-mail","이메일"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
+  if(!$("o-agree").checked) miss.push("환불 규정 확인");
+  if(miss.length){$("o-msg").textContent=`${miss.join(", ")}을(를) 먼저 채워 주세요.`;return;}
+  const t=render();
+  try{await navigator.clipboard.writeText(t);$("o-msg").textContent="복사했어요. 당근 채팅이나 문자에 붙여 넣어 보내 주세요.";}
+  catch(_){$("o-msg").textContent="자동 복사가 안 돼요. 위 신청 내용을 길게 눌러 복사해 주세요.";}
+});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-pick]"); if(!a||a.dataset.pick==="free") return;
+  $("o-prod").value=a.dataset.pick;
+  if(a.dataset.fill){ $("o-name").value=$("c-name").value; $("o-cal").value="양력"; $("o-date").value=$("c-date").value;
+    $("o-notime").checked=$("c-notime").checked; $("o-time").value=$("c-notime").checked?"":$("c-time").value; }
+  render();
+});
+try{
+  const s=JSON.parse(localStorage.getItem("saju-order")||"null"); if(s) s.forEach(([id,val])=>{if($(id)&&val)$(id).value=val;});
+  const c=JSON.parse(localStorage.getItem("saju-last")||"null");
+  if(c){$("c-name").value=c.n||"";$("c-date").value=c.d;$("c-time").value=c.t||"";$("c-notime").checked=!!c.x;$("c-time").disabled=!!c.x;drawChart(c.n,c.d,c.x?"":c.t);}
+}catch(_){}
+render();
+}
+</script>
+</body>
+</html>
