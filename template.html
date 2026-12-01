@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오행책방 · 내 사주로 읽는 일과 돈</title>
+<meta name="description" content="이직할까, 버틸까. 생년월일만 넣으면 내 사주 한 장이 바로. 1만 원 이하 맞춤 사주 리포트, 오행책방.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오행책방">
+<meta property="og:title" content="오행책방 · 내 사주로 읽는 일과 돈">
+<meta property="og:description" content="무료 사주 한 장부터, 고민을 담은 1만 원 이하 사주 리포트까지.">
+<meta property="og:url" content="https://siverhong-arch.github.io/ohaeng-books/">
+<meta property="og:image" content="https://siverhong-arch.github.io/ohaeng-books/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23e2553a'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='serif' font-weight='700'%3E五%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 친근하고 가벼운 모바일 앱. 짧은 문장, 큰 굵은 제목, 회색 보조 문구.
+   IDEA: 한 권씩 고르는 작은 책방 — 상품은 책등처럼 색이 다른 리포트.
+   PICTURE: 첫 카드의 그림 — 다섯 기운 색의 책 다섯 권이 꽂힌 책꽂이.
+   COLOUR/TYPE: 따뜻한 회백 바탕, 흰 카드, 먹색 글씨, 주홍 한 가지 강조. Noto Sans KR 굵게, 한자만 명조.
+   LAYOUT: 480px 한 줄 앱 화면 → 머리줄 → 큰 배너 → 카드들 → 아래 탭 바. */
+:root{color-scheme:light;--bg:#f3f1ee;--card:#ffffff;--ink:#1d1d22;--sub:#80808a;--line:#ecebe8;--soft:#f7f6f3;--accent:#e2553a;--accent-soft:#fdece7;
+--wood:#2f8a5a;--fire:#e2553a;--earth:#c08a2a;--metal:#7b8494;--water:#2e5da8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;padding:0 14px 100px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.hz{font-family:"Noto Serif KR",serif;font-weight:700}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);margin:0 -14px;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.seal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font:700 16px "Noto Serif KR",serif}
+.top .cta{margin-left:auto;font-size:14px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px}
+/* cards */
+.card{background:var(--card);border-radius:22px;padding:24px 20px;margin-top:12px}
+.eyebrow{font-size:13px;color:var(--sub);font-weight:500}
+.card h2{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.35;margin:2px 0 0}
+.card .desc{color:var(--sub);font-size:15px;margin-top:6px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:24px;margin-top:6px;padding:26px 22px 0;background:linear-gradient(160deg,#ffe8dc 0%,#fff4e6 55%,#eef3ff 100%)}
+.hero .pill{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px}
+.hero h1{font-size:28px;line-height:1.3;font-weight:800;letter-spacing:-.6px;margin-top:14px}
+.hero p{color:#5d5a57;font-size:15px;margin-top:8px}
+.hero svg{display:block;width:100%;height:auto;margin-top:-40px}
+.hero .go{display:inline-flex;margin-top:16px;position:relative;z-index:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;border:0;background:var(--accent);color:#fff;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;width:100%;padding:0 18px}
+.btn.dark{background:var(--ink)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.small{min-height:44px;width:auto;font-size:15px;padding:0 16px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+/* quick icons */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:20px}
+.qi{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;text-align:center;background:none;border:0;color:var(--ink);font-family:inherit;cursor:pointer;padding:0}
+.qi .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center}
+.qi small{display:block;color:var(--sub);font-size:12px;font-weight:400;margin-top:-6px}
+/* form */
+label{display:block;font-size:13px;color:var(--sub);font-weight:500;margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;align-items:center;gap:10px;margin:12px 0 0;color:var(--ink);font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;padding:0;border-radius:7px;background:var(--soft);border:1.5px solid #cfcdc8;flex:none;display:grid;place-items:center}
+.chk input:checked{background:var(--accent);border-color:var(--accent)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.mt{margin-top:18px}
+/* chart */
+.result{margin-top:18px;border-radius:18px;background:var(--soft);padding:18px 14px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pil{background:#fff;border-radius:14px;text-align:center;padding:8px 2px 10px;animation:up .45s ease both}
+.pil:nth-child(2){animation-delay:.05s}.pil:nth-child(3){animation-delay:.1s}.pil:nth-child(4){animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pil.me{box-shadow:0 0 0 2px var(--accent)}
+.pl{font-size:12px;color:var(--sub)}
+.pil .hz{font-size:34px;line-height:1.2}
+.hg{font-size:11px;color:var(--sub)}
+.w0{color:var(--wood)}.w1{color:var(--fire)}.w2{color:var(--earth)}.w3{color:var(--metal)}.w4{color:var(--water)}
+.b0{background:var(--wood)}.b1{background:var(--fire)}.b2{background:var(--earth)}.b3{background:var(--metal)}.b4{background:var(--water)}
+.bars{display:grid;gap:8px;margin-top:16px}
+.bar{display:grid;grid-template-columns:2.2em minmax(0,1fr) 1.4em;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.track{height:10px;border-radius:99px;background:#e9e7e3;overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .5s}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub);font-weight:500}
+.ilgan{margin-top:16px;background:#fff;border-radius:14px;padding:14px 16px}
+.ilgan h3{font-size:17px;font-weight:800}
+.ilgan p{font-size:15px;margin-top:4px}
+.ilgan .sm{color:var(--sub);font-size:14px;margin-top:8px}
+/* product list */
+.list{margin-top:14px}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;width:100%;background:none;border:0;font-family:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:12px}
+.row+.row{border-top:1px solid var(--line)}
+.row .ic{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center}
+.row .tx{flex:1}
+.row .tx b{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.row .tx>span{display:block;font-size:13px;color:var(--sub)}
+.row .tx .tag{display:inline-block}
+.row .pr{font-weight:800;font-size:16px;white-space:nowrap}
+.row .pr small{display:block;font-size:12px;color:var(--accent);font-weight:700;text-align:right}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;background:var(--accent-soft);color:var(--accent)}
+.feature{margin-top:14px;border-radius:18px;padding:18px;background:linear-gradient(135deg,#1d1d22,#3a3036);color:#fff;display:block;width:100%;border:0;text-align:left;font-family:inherit;cursor:pointer}
+.feature .eyebrow{color:#ffb9a6}
+.feature h3{font-size:19px;font-weight:800;margin-top:4px;line-height:1.4}
+.feature p{font-size:14px;color:#d8d3d0;margin-top:6px}
+.feature .fp{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-weight:800;font-size:22px}
+.feature .fp small{font-size:13px;color:#ffb9a6;font-weight:700}
+.perks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.perks span{font-size:13px;background:var(--soft);border-radius:99px;padding:6px 11px;color:#55535a}
+/* steps */
+.steps{display:grid;gap:4px;margin-top:14px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:10px 0}
+.step i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.step b{display:block;font-size:16px}
+.step span{display:block;font-size:14px;color:var(--sub)}
+/* order */
+.sumbox{margin-top:18px;background:var(--soft);border-radius:16px;padding:16px}
+.sumbox pre{margin:0;white-space:pre-wrap;font:14px/1.75 "Noto Sans KR",sans-serif;color:var(--ink)}
+.sumbox pre.empty{color:var(--sub)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.total span{font-size:15px;color:var(--sub)}
+.total b{font-size:28px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.consent{display:grid;gap:12px;margin-top:16px}
+.consent .chk{align-items:flex-start;font-size:14px;color:var(--sub);line-height:1.55;margin:0}
+.consent .chk input{margin-top:1px}
+.consent b{color:var(--ink)}
+.msg{font-size:14px;color:var(--accent);font-weight:500;margin-top:10px}.msg:empty{display:none}
+.sendrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}.sendrow:empty{display:none}
+.bank{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px}
+.opt{display:none}.opt.on{display:block}
+/* faq */
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:700;font-size:16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:22px;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);top:26px}
+details p{color:var(--sub);font-size:15px;padding:0 0 16px}
+footer{padding:28px 6px 10px;color:var(--sub);font-size:13px}
+footer b{color:var(--ink);font-size:15px}
+/* bottom tab */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar nav{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;color:var(--sub);font-weight:500}
+.tabbar a.on{color:var(--ink);font-weight:700}
+.tabbar svg{width:24px;height:24px}
+/* sheet */
+.dim{position:fixed;inset:0;background:rgba(20,18,20,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:480px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;padding:10px 22px calc(22px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:#ddd;margin:0 auto 16px}
+.sheet .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
+.sheet h3{font-size:22px;font-weight:800;margin-top:12px;letter-spacing:-.3px}
+.sheet .meta{color:var(--sub);font-size:14px}
+.sheet p.d{margin-top:8px;font-size:15px}
+.toc{list-style:none;margin:18px 0 0;padding:0;counter-reset:t;border-top:1px solid var(--line)}
+.toc li{counter-increment:t;display:flex;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.toc li::before{content:counter(t,decimal-leading-zero);color:var(--accent);font-weight:700;font-size:13px;min-width:1.6em;padding-top:2px}
+.sheet .sp{display:flex;align-items:baseline;gap:8px;margin:18px 0 12px}
+.sheet .sp b{font-size:28px;font-weight:800}
+.sheet .sp small{color:var(--accent);font-weight:700;font-size:13px}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:20px;cursor:pointer;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app" id="top">
+  <header class="top">
+    <a class="logo" href="#top"><span class="seal">五</span>오행책방</a>
+    <a class="cta" href="#apply">신청하기</a>
+  </header>
+
+  <section class="hero" aria-labelledby="h1">
+    <span class="pill">1만 원 이하 사주 리포트</span>
+    <h1 id="h1">이직할까, 버틸까<br>내 사주로 타이밍부터</h1>
+    <p>생년월일만 넣으면 30초 만에 무료로</p>
+    <a class="btn dark small go" href="#free">무료로 내 사주 보기 →</a>
+    <svg viewBox="0 0 440 210" role="img" aria-label="다섯 기운 색의 책이 꽂힌 책꽂이">
+      <defs><linearGradient id="sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
+      <ellipse cx="300" cy="196" rx="140" ry="10" fill="#000" opacity=".06"/>
+      <rect x="168" y="186" width="262" height="12" rx="6" fill="#d9c7b5"/>
+      <g>
+        <rect x="186" y="74" width="40" height="112" rx="6" fill="#2f8a5a"/><rect x="186" y="74" width="40" height="112" rx="6" fill="url(#sh)"/><rect x="194" y="92" width="24" height="4" rx="2" fill="#fff" opacity=".7"/><text x="206" y="148" font-family="Noto Serif KR,serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">木</text>
+        <rect x="232" y="54" width="44" height="132" rx="6" fill="#e2553a"/><rect x="232" y="54" width="44" height="132" rx="6" fill="url(#sh)"/><rect x="240" y="72" width="28" height="4" rx="2" fill="#fff" opacity=".7"/><text x="254" y="140" font-family="Noto Serif KR,serif" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">火</text>
+        <rect x="282" y="86" width="38" height="100" rx="6" fill="#c08a2a"/><rect x="282" y="86" width="38" height="100" rx="6" fill="url(#sh)"/><rect x="289" y="102" width="24" height="4" rx="2" fill="#fff" opacity=".7"/><text x="301" y="152" font-family="Noto Serif KR,serif" font-weight="700" font-size="19" fill="#fff" text-anchor="middle">土</text>
+        <g transform="rotate(9 352 186)"><rect x="330" y="70" width="40" height="116" rx="6" fill="#7b8494"/><rect x="330" y="70" width="40" height="116" rx="6" fill="url(#sh)"/><rect x="338" y="88" width="24" height="4" rx="2" fill="#fff" opacity=".7"/><text x="350" y="144" font-family="Noto Serif KR,serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">金</text></g>
+        <rect x="380" y="96" width="36" height="90" rx="6" fill="#2e5da8"/><rect x="380" y="96" width="36" height="90" rx="6" fill="url(#sh)"/><rect x="386" y="110" width="24" height="4" rx="2" fill="#fff" opacity=".7"/><text x="398" y="156" font-family="Noto Serif KR,serif" font-weight="700" font-size="19" fill="#fff" text-anchor="middle">水</text>
+      </g>
+      <circle cx="160" cy="58" r="5" fill="#e2553a" opacity=".5"/><circle cx="430" cy="40" r="4" fill="#2e5da8" opacity=".4"/><circle cx="320" cy="30" r="3" fill="#c08a2a" opacity=".6"/>
+    </svg>
+  </section>
+
+  <section class="card" id="menu">
+    <p class="eyebrow">무엇이 궁금하세요?</p>
+    <h2>고민별로 골라 보세요</h2>
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <section class="card" id="free">
+    <p class="eyebrow">무료 · 가입 없이</p>
+    <h2>내 사주 한 장 보기</h2>
+    <p class="desc">나의 여덟 글자와 다섯 기운의 균형을 바로 보여 드려요.</p>
+    <form id="calc">
+      <label for="c-name">이름 (선택)</label>
+      <input id="c-name" placeholder="홍길동" autocomplete="name">
+      <div class="two">
+        <div><label for="c-date">생년월일 (양력)</label><input id="c-date" type="date" required min="1930-01-01" max="2030-12-31" value="1985-05-15"></div>
+        <div><label for="c-time">태어난 시간</label><input id="c-time" type="time" value="09:30"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="c-notime"> 태어난 시간을 몰라요</label>
+      <button class="btn mt" type="submit">내 사주 보기</button>
+    </form>
+    <div id="chart"></div>
+  </section>
+
+  <section class="card" id="products">
+    <p class="eyebrow">모두 1만 원 이하</p>
+    <h2>오행책방 리포트</h2>
+    <p class="desc">한 분의 명식을 보고 새로 써서, 입금 확인 후 24시간 안에 PDF로 보내 드려요.</p>
+    <button class="feature" type="button" data-open="job">
+      <span class="eyebrow">가장 많이 찾는 리포트</span>
+      <h3>직업·재물운 사주 × MBTI</h3>
+      <p>타고난 적성, 돈이 들어오는 길, 움직이기 좋은 때까지 40장에 담았어요.</p>
+      <span class="fp"><span id="f-price"></span><small id="f-coupon"></small></span>
+    </button>
+    <div class="list" id="plist"></div>
+    <div class="perks"><span>가족 3인 이상 1인당 20% 할인</span><span>고민 질문 추가 1개 1,000원</span></div>
+  </section>
+
+  <section class="card" id="how">
+    <p class="eyebrow">이렇게 받아요</p>
+    <h2>신청부터 PDF까지</h2>
+    <div class="steps">
+      <div class="step"><i>1</i><div><b>신청서 작성</b><span>생년월일과 고민을 적고 내용을 복사해 당근 채팅으로 보내요.</span></div></div>
+      <div class="step"><i>2</i><div><b>입금</b><span>채팅으로 안내받은 계좌나 카카오페이로 입금해요.</span></div></div>
+      <div class="step"><i>3</i><div><b>24시간 안에 PDF</b><span>만세력으로 한 번 더 대조한 뒤, 휴대폰에서 읽기 좋은 PDF로 보내 드려요.</span></div></div>
+    </div>
+  </section>
+
+  <section class="card" id="apply">
+    <p class="eyebrow">3분이면 끝나요</p>
+    <h2>신청서</h2>
+    <form id="of">
+      <label for="o-prod">리포트</label>
+      <select id="o-prod"></select>
+      <div class="two">
+        <div><label for="o-name">이름</label><input id="o-name" placeholder="홍길동"></div>
+        <div><label for="o-sex">성별</label><select id="o-sex"><option value="">선택</option><option>여성</option><option>남성</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="o-cal">양력 / 음력</label><select id="o-cal"><option>양력</option><option>음력</option><option>음력(윤달)</option></select></div>
+        <div><label for="o-date">생년월일</label><input id="o-date" type="date" min="1930-01-01" max="2030-12-31"></div>
+      </div>
+      <div class="two">
+        <div><label for="o-time">태어난 시간</label><input id="o-time" type="time"></div>
+        <div><label for="o-mbti">MBTI (선택)</label><select id="o-mbti"><option value="">모름 / 안 함</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="o-notime"> 태어난 시간을 몰라요</label>
+      <div class="opt" id="o-partner-box">
+        <label for="o-partner">함께 볼 분 (궁합·가족)</label>
+        <textarea id="o-partner" placeholder="예) 김영희 / 여성 / 양력 1987-03-02 / 오후 2시경&#10;한 줄에 한 분씩 적어 주세요."></textarea>
+      </div>
+      <label for="o-worry">요즘 가장 궁금한 것</label>
+      <textarea id="o-worry" placeholder="예) 내년에 이직을 해도 될지 궁금해요."></textarea>
+      <div class="two">
+        <div><label for="o-extra">고민 질문 추가</label><select id="o-extra"><option value="0">추가 안 함</option><option value="1">1개 (+1,000원)</option><option value="2">2개 (+2,000원)</option><option value="3">3개 (+3,000원)</option></select></div>
+        <div><label for="o-people">인원 (본인 포함)</label><input id="o-people" type="number" min="1" max="8" value="1" inputmode="numeric"></div>
+      </div>
+      <label for="o-mail">PDF 받을 이메일</label>
+      <input id="o-mail" type="email" placeholder="name@example.com" autocomplete="email">
+      <label for="o-payer">입금자명 (신청자와 다를 때만)</label>
+      <input id="o-payer" placeholder="비워 두셔도 돼요">
+      <label class="chk"><input type="checkbox" id="o-coupon"> 당근 단골이에요 <span class="tag">주력 리포트 1,000원 할인</span></label>
+    </form>
+    <div class="sumbox"><pre id="o-sum"></pre></div>
+    <div class="total"><span>결제 금액</span><b id="o-total">0원</b></div>
+    <div class="consent" id="consent">
+      <label class="chk"><input type="checkbox" id="o-agree"><span>풀이는 입금 확인 후 새로 작성되며, <b>작성이 시작된 뒤에는 환불이 어렵다는 점</b>에 동의해요. 작성 전에는 전액 환불됩니다.</span></label>
+      <label class="chk"><input type="checkbox" id="o-privacy"><span><b>(필수) 개인정보 수집·이용 동의</b> · 풀이와 PDF 발송을 위해 이름, 성별, 생년월일, 태어난 시간, 이메일을 받아요. PDF를 보낸 뒤 30일이 지나면 파기합니다.</span></label>
+    </div>
+    <div class="msg" id="o-msg"></div>
+    <button class="btn mt" id="o-copy" type="button" disabled>신청 내용 복사하기</button>
+    <div class="sendrow" id="o-send"></div>
+    <div class="bank" id="o-bank" hidden></div>
+    <p class="desc" id="o-where" style="margin-top:12px;font-size:14px">복사한 내용을 당근 채팅에 붙여 넣어 보내 주세요. 입금 계좌는 채팅으로 안내해 드려요.</p>
+  </section>
+
+  <section class="card" id="faq">
+    <p class="eyebrow">자주 묻는 질문</p>
+    <h2>궁금한 점</h2>
+    <div class="mt">
+      <details><summary>태어난 시간을 몰라도 되나요?</summary><p>네. 시주를 뺀 여섯 글자로 풀이해요. 대략적인 시간대만 알아도 적어 주세요.</p></details>
+      <details><summary>음력 생일만 알아요</summary><p>신청서에서 음력을 고르고 그대로 적어 주시면 됩니다. 윤달이면 음력(윤달)을 골라 주세요. 무료 계산은 양력만 받아요.</p></details>
+      <details><summary>시간은 어떻게 계산하나요?</summary><p>한국 표준시와 실제 태양 시간의 차이 30분을 보정해요. 밤 11시 30분 이후 출생은 다음 날의 자시로 봅니다. 서머타임 시기 출생은 유료 풀이에서 따로 보정해요.</p></details>
+      <details><summary>다른 사람과 같은 내용이 나오지 않나요?</summary><p>미리 써 둔 문장을 끼워 맞추지 않아요. 명식 전체와 오행 비율, 대운이 바뀌는 나이, 적어 주신 고민을 근거로 한 분씩 새로 씁니다.</p></details>
+      <details><summary>사주로 미래가 정해지나요?</summary><p>사주명리는 과학적으로 검증된 이론이 아니에요. 나를 돌아보는 참고 자료로 즐겨 주세요. 건강·법률·투자 판단은 꼭 전문가와 상의하세요.</p></details>
+    </div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="tabbar"><nav>
+  <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>홈</a>
+  <a href="#free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 4v16M15 4v16M4 12h16"/></svg>무료 사주</a>
+  <a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15.5 5 3.6-.8 2.4 15.6-3.6.8z"/></svg>리포트</a>
+  <a href="#apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>신청서</a>
+</nav></div>
+
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div>
+
+<script>
+{
+/* ===== 운영 정보: 여기만 바꾸면 됩니다 ===== */
+const CONFIG = {
+  brand: "오행책방",
+  bank: "",      // 예: "카카오뱅크 3333-00-0000000" (비워 두면 '채팅으로 안내')
+  holder: "",    // 예금주
+  kakaopay: "",  // 카카오페이 송금코드 링크
+  phone: "",     // 문자 받을 번호 (비워 두면 문자 버튼 숨김)
+  email: "",     // 문의 이메일
+  daangn: ""     // 당근 비즈프로필 주소
+};
+/*__PRODUCTS__*/
+const won = n => n.toLocaleString("ko-KR") + "원";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+/* ===== 아이콘 (선 + 색 원) ===== */
+const ICON = {
+  job:  ["#fdece7","#e2553a",'<path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="3.5" y="8" width="17" height="11" rx="2.5"/><path d="M3.5 13h17"/>'],
+  year: ["#fff3dc","#c08a2a",'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m10 14 1.5 1.5L15 12"/>'],
+  taste:["#eef6ef","#2f8a5a",'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'],
+  match:["#fde9ef","#d64b7a",'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
+  full: ["#e9eff9","#2e5da8",'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/>'],
+  free: ["#f1f0ee","#55535a",'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 4v16M15 4v16M4 12h16"/>']
+};
+const icon = (id,size=26) => { const [bg,fg,path]=ICON[id]; return `<span class="ic" style="background:${bg};color:${fg}"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`; };
+const P = id => PRODUCTS.find(p=>p.id===id);
+const SHORT = {job:"직업·재물운",year:"2027 신년운세",taste:"신년운세 맛보기",match:"궁합",full:"평생 사주",free:"무료 사주"};
+
+/* ===== 빠른 메뉴 ===== */
+$("quick").innerHTML=["job","year","match","full","taste","free"].map(id=>{const p=P(id);return `<button class="qi" type="button" data-open="${id}">${icon(id)}<span>${SHORT[id]}</span><small>${p.free?"무료":won(p.price)}</small></button>`;}).join("");
+
+/* ===== 상품 목록 ===== */
+const job=P("job"); $("f-price").textContent=won(job.price); $("f-coupon").textContent=`단골 쿠폰 쓰면 ${won(job.price-job.coupon)}`;
+$("plist").innerHTML=["year","match","full","taste"].map(id=>{const p=P(id);return `<button class="row" type="button" data-open="${id}">${icon(id)}<span class="tx"><b>${esc(p.name)}${p.season?'<span class="tag">설 전까지</span>':""}</b><span>${esc(p.pages)}${p.people?" · 2인 기준":""}</span></span><span class="pr">${won(p.price)}</span></button>`;}).join("");
+
+/* ===== 상세 시트 ===== */
+const sheet=$("sheet"), dim=$("dim"); let lastFocus=null;
+function openSheet(id){
+  const p=P(id); if(!p) return;
+  if(p.free){ location.hash="free"; return; }
+  lastFocus=document.activeElement;
+  sheet.innerHTML=`<div class="grab"></div><button class="x" type="button" aria-label="닫기" data-close>×</button>
+    ${icon(id,28)}<h3 id="sh-t">${esc(p.name)}</h3><p class="meta">${esc(p.pages)}${p.people?" · 2인 기준":""} · 입금 확인 후 24시간 안에 PDF</p>
+    <p class="d">${esc(p.desc)}</p>
+    <ol class="toc">${p.toc.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+    <div class="sp"><b>${won(p.price)}</b>${p.coupon?`<small>당근 단골 쿠폰 쓰면 ${won(p.price-p.coupon)}</small>`:""}</div>
+    <button class="btn" type="button" data-pick="${id}">이 리포트 신청하기</button>`;
+  sheet.classList.add("on"); dim.classList.add("on"); document.body.style.overflow="hidden";
+  sheet.querySelector(".x").focus();
+}
+function closeSheet(){ sheet.classList.remove("on"); dim.classList.remove("on"); document.body.style.overflow=""; if(lastFocus) lastFocus.focus(); }
+dim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&sheet.classList.contains("on")) closeSheet(); });
+
+/* ===== 사주 계산 ===== */
+/*__CALC__*/
+function drawChart(name, dateStr, timeStr){
+  const r=saju(dateStr,timeStr), labels=["시주","일주","월주","연주"];
+  const total=r.cnt.reduce((a,b)=>a+b,0);
+  const max=Math.max(...r.cnt);
+  const missing=r.cnt.map((c,i)=>c===0?EL[i]:null).filter(Boolean);
+  const strong=r.cnt.map((c,i)=>c===max?EL[i]:null).filter(Boolean);
+  const [tit,desc]=ILGAN[r.dS];
+  $("chart").innerHTML=`<div class="result" aria-live="polite">
+    <p class="pl" style="margin-bottom:10px">${esc(name||"나")}의 명식 · ${esc(dateStr.replace(/-/g,"."))}${timeStr?" "+esc(timeStr):" · 시간 모름"}</p>
+    <div class="pillars">${r.P.map((p,i)=>p?`<div class="pil${i===1?" me":""}"><div class="pl">${labels[i]}${i===1?" · 나":""}</div>
+      <div class="hz w${GAN_EL[p[0]]}">${GAN[p[0]]}</div><div class="hg">${GANK[p[0]]}</div>
+      <div class="hz w${JI_EL[p[1]]}">${JI[p[1]]}</div><div class="hg">${JIK[p[1]]}</div></div>`
+      :`<div class="pil"><div class="pl">${labels[i]}</div><div class="hz" style="color:#ddd">?</div><div class="hg">&nbsp;</div><div class="hz" style="color:#ddd">?</div><div class="hg">시간 모름</div></div>`).join("")}</div>
+    <div class="bars">${r.cnt.map((c,i)=>`<div class="bar"><span class="w${i}">${EL[i].slice(0,1)}</span><div class="track"><div class="fill b${i}" style="width:${total?c/total*100:0}%"></div></div><b>${c}</b></div>`).join("")}</div>
+    <div class="ilgan"><h3>${GANK[r.dS]}${EL[GAN_EL[r.dS]].slice(0,1)} 일간 · ${tit}</h3><p>${desc}</p>
+      <p class="sm">가장 많은 기운은 ${strong.join(", ")}${missing.length?`, 비어 있는 기운은 ${missing.join(", ")}이에요.`:"이고, 다섯 기운이 모두 들어 있어요."} 이 균형이 일과 돈에서 어떻게 드러나는지는 리포트에서 자세히 짚어 드려요.</p></div>
+    <button class="btn mt" type="button" data-open="job" data-fill="1">이 정보로 자세히 보기 · ${won(P("job").price)}</button>
+  </div>`;
+}
+$("c-notime").addEventListener("change",e=>{$("c-time").disabled=e.target.checked;});
+$("calc").addEventListener("submit",e=>{
+  e.preventDefault(); const d=$("c-date").value; if(!d) return;
+  drawChart($("c-name").value.trim(), d, $("c-notime").checked?"":$("c-time").value);
+  try{localStorage.setItem("saju-last",JSON.stringify({n:$("c-name").value,d,t:$("c-time").value,x:$("c-notime").checked}));}catch(_){}
+});
+
+/* ===== 신청서 ===== */
+const MBTI="ISTJ ISFJ INFJ INTJ ISTP ISFP INFP INTP ESTP ESFP ENFP ENTP ESTJ ESFJ ENFJ ENTJ".split(" ");
+$("o-mbti").innerHTML+=MBTI.map(t=>`<option>${t}</option>`).join("");
+$("o-prod").innerHTML=["job","year","match","full","taste"].map(id=>{const p=P(id);return `<option value="${p.id}">${esc(p.name)} · ${won(p.price)}</option>`;}).join("");
+$("o-prod").value="job";
+const tel=CONFIG.phone.replace(/[^0-9]/g,"");
+if(CONFIG.bank){
+  $("o-bank").hidden=false;
+  $("o-bank").innerHTML=`입금 계좌 <b>${esc(CONFIG.bank)}</b>${CONFIG.holder?` · 예금주 ${esc(CONFIG.holder)}`:""}${CONFIG.kakaopay?`<a class="btn mt" href="${esc(CONFIG.kakaopay)}" style="background:#fee500;color:#191919">카카오페이로 송금하기</a>`:""}`;
+  $("o-where").textContent="복사한 내용을 당근 채팅으로 보내고, 위 계좌로 입금해 주세요.";
+}
+$("o-send").innerHTML=[CONFIG.daangn?`<a class="btn ghost" href="${esc(CONFIG.daangn)}">당근 채팅 열기</a>`:"", tel?`<a class="btn ghost" id="o-sms" href="sms:${tel}">문자로 보내기</a>`:""].join("");
+$("foot").innerHTML=`<b>${esc(CONFIG.brand)}</b><p style="margin-top:6px">${(CONFIG.phone||CONFIG.email)?`문의 ${esc([CONFIG.phone,CONFIG.email].filter(Boolean).join(" · "))}`:"문의는 당근 채팅으로 편하게 남겨 주세요."}</p><p style="margin-top:6px">사주 풀이는 재미와 자기 성찰을 위한 참고 자료이며, 의료·법률·투자 조언이 아닙니다.</p>`;
+
+function calcOrder(){
+  const p=P($("o-prod").value);
+  const people=Math.max(1,Math.min(8,parseInt($("o-people").value)||1));
+  const extra=+$("o-extra").value, coupon=$("o-coupon").checked&&p.coupon?p.coupon:0;
+  let base, note=[];
+  if(p.people){ base=p.price*Math.max(1,Math.ceil(people/2)); }
+  else if(people>=3){ base=Math.round(p.price*0.8/100)*100*people; note.push(`가족 ${people}인 20% 할인`); }
+  else base=p.price*people;
+  if(coupon) note.push(`단골 쿠폰 -${won(coupon)}`);
+  if(extra) note.push(`고민 질문 ${extra}개 +${won(extra*1000)}`);
+  return {p,people,extra,total:base-coupon+extra*1000,note};
+}
+function render(){
+  const o=calcOrder();
+  $("o-partner-box").classList.toggle("on",!!(o.p.people||o.people>1));
+  $("o-time").disabled=$("o-notime").checked;
+  const v=id=>$(id).value.trim();
+  const t=$("o-notime").checked?"모름":v("o-time");
+  const lines=[
+    `[${CONFIG.brand} 신청서]`,
+    `리포트: ${o.p.name}`,
+    v("o-name")?`이름: ${v("o-name")}${v("o-sex")?" / "+v("o-sex"):""}`:null,
+    v("o-date")?`생년월일: ${v("o-cal")} ${v("o-date")}`:null,
+    t?`태어난 시간: ${t}`:null,
+    v("o-mbti")?`MBTI: ${v("o-mbti")}`:null,
+    o.people>1?`인원: ${o.people}명`:null,
+    v("o-partner")&&$("o-partner-box").classList.contains("on")?`함께 볼 분:\n${v("o-partner")}`:null,
+    v("o-worry")?`궁금한 것: ${v("o-worry")}`:null,
+    v("o-mail")?`PDF 받을 이메일: ${v("o-mail")}`:null,
+    v("o-payer")?`입금자명: ${v("o-payer")}`:null,
+    o.note.length?`적용: ${o.note.join(", ")}`:null,
+    `결제 금액: ${won(o.total)}`
+  ].filter(Boolean).join("\n");
+  const filled=["o-name","o-date","o-mail"].some(id=>v(id));
+  $("o-sum").classList.toggle("empty",!filled);
+  $("o-sum").textContent=filled?lines:"위 신청서를 채우면\n여기에 신청 내용이 정리돼요.";
+  $("o-total").textContent=won(o.total);
+  $("o-copy").disabled=!($("o-agree").checked&&$("o-privacy").checked);
+  $("o-copy").textContent=`신청 내용 복사하기 · ${won(o.total)}`;
+  if($("o-sms")) $("o-sms").href=`sms:${tel}?body=${encodeURIComponent(lines)}`;
+  try{localStorage.setItem("saju-order",JSON.stringify(["o-prod","o-name","o-sex","o-cal","o-date","o-time","o-mbti","o-partner","o-worry","o-extra","o-people","o-mail","o-payer"].map(id=>[id,$(id).value])));}catch(_){}
+  return lines;
+}
+$("of").addEventListener("input",render);
+$("of").addEventListener("change",render);
+$("of").addEventListener("submit",e=>e.preventDefault());
+$("consent").addEventListener("change",render);
+$("o-copy").addEventListener("click",async()=>{
+  const miss=[["o-name","이름"],["o-sex","성별"],["o-date","생년월일"],["o-mail","이메일"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
+  if(miss.length){$("o-msg").textContent=`${miss.join(", ")}을(를) 먼저 채워 주세요.`;return;}
+  const t=render();
+  try{await navigator.clipboard.writeText(t);$("o-msg").textContent="복사했어요. 당근 채팅에 붙여 넣어 보내 주세요.";}
+  catch(_){$("o-msg").textContent="자동 복사가 안 돼요. 위 신청 내용을 길게 눌러 복사해 주세요.";}
+});
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-close]")){ closeSheet(); return; }
+  const op=e.target.closest("[data-open]");
+  if(op){
+    if(op.dataset.fill){ $("o-name").value=$("c-name").value; $("o-cal").value="양력"; $("o-date").value=$("c-date").value;
+      $("o-notime").checked=$("c-notime").checked; $("o-time").value=$("c-notime").checked?"":$("c-time").value; render(); }
+    openSheet(op.dataset.open); return;
+  }
+  const pk=e.target.closest("[data-pick]");
+  if(pk){ $("o-prod").value=pk.dataset.pick; render(); closeSheet(); setTimeout(()=>$("apply").scrollIntoView(),60); }
+});
+/* 아래 탭 표시 */
+const secs=["top","free","products","apply"].map(id=>$(id));
+const tabs=[...document.querySelectorAll(".tabbar a")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);if(i>=0)tabs.forEach((a,j)=>a.classList.toggle("on",i===j));}});},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+try{
+  const s=JSON.parse(localStorage.getItem("saju-order")||"null"); if(s) s.forEach(([id,val])=>{if($(id)&&val)$(id).value=val;});
+  const c=JSON.parse(localStorage.getItem("saju-last")||"null");
+  if(c){$("c-name").value=c.n||"";$("c-date").value=c.d;$("c-time").value=c.t||"";$("c-notime").checked=!!c.x;$("c-time").disabled=!!c.x;drawChart(c.n,c.d,c.x?"":c.t);}
+}catch(_){}
+render();
+}
+</script>
+</body>
+</html>
