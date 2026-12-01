@@ -209,7 +209,7 @@ footer b{color:var(--ink);font-size:15px}
     <p class="desc">나의 여덟 글자와 다섯 기운의 균형을 바로 보여 드려요.</p>
     <form id="calc">
       <label for="c-name">이름 (선택)</label>
-      <input id="c-name" placeholder="홍길동" autocomplete="name">
+      <input id="c-name" placeholder="홍길동" autocomplete="off">
       <div class="two">
         <div><label for="c-date">생년월일 (양력)</label><input id="c-date" type="date" required min="1930-01-01" max="2030-12-31" value="1985-05-15"></div>
         <div><label for="c-time">태어난 시간</label><input id="c-time" type="time" value="09:30"></div>
@@ -251,7 +251,7 @@ footer b{color:var(--ink);font-size:15px}
       <label for="o-prod">리포트</label>
       <select id="o-prod"></select>
       <div class="two">
-        <div><label for="o-name">이름</label><input id="o-name" placeholder="홍길동"></div>
+        <div><label for="o-name">이름</label><input id="o-name" placeholder="홍길동" autocomplete="off"></div>
         <div><label for="o-sex">성별</label><select id="o-sex"><option value="">선택</option><option>여성</option><option>남성</option></select></div>
       </div>
       <div class="two">
@@ -274,7 +274,7 @@ footer b{color:var(--ink);font-size:15px}
         <div><label for="o-people">인원 (본인 포함)</label><input id="o-people" type="number" min="1" max="8" value="1" inputmode="numeric"></div>
       </div>
       <label for="o-mail">PDF 받을 이메일</label>
-      <input id="o-mail" type="email" placeholder="name@example.com" autocomplete="email">
+      <input id="o-mail" type="email" placeholder="name@example.com" autocomplete="off">
       <label for="o-payer">입금자명 (신청자와 다를 때만)</label>
       <input id="o-payer" placeholder="비워 두셔도 돼요">
       <label class="chk"><input type="checkbox" id="o-coupon"> 당근 단골이에요 <span class="tag">주력 리포트 1,000원 할인</span></label>
@@ -457,7 +457,6 @@ $("c-notime").addEventListener("change",e=>{$("c-time").disabled=e.target.checke
 $("calc").addEventListener("submit",e=>{
   e.preventDefault(); const d=$("c-date").value; if(!d) return;
   drawChart($("c-name").value.trim(), d, $("c-notime").checked?"":$("c-time").value);
-  try{localStorage.setItem("saju-last",JSON.stringify({n:$("c-name").value,d,t:$("c-time").value,x:$("c-notime").checked}));}catch(_){}
 });
 
 /* ===== 신청서 ===== */
@@ -514,7 +513,6 @@ function render(){
   $("o-copy").disabled=!($("o-agree").checked&&$("o-privacy").checked);
   $("o-copy").textContent=`신청 내용 복사하기 · ${won(o.total)}`;
   if($("o-sms")) $("o-sms").href=`sms:${tel}?body=${encodeURIComponent(lines)}`;
-  try{localStorage.setItem("saju-order",JSON.stringify(["o-prod","o-name","o-sex","o-cal","o-date","o-time","o-mbti","o-partner","o-worry","o-extra","o-people","o-mail","o-payer"].map(id=>[id,$(id).value])));}catch(_){}
   return lines;
 }
 $("of").addEventListener("input",render);
@@ -544,11 +542,7 @@ const secs=["top","free","products","apply"].map(id=>$(id));
 const tabs=[...document.querySelectorAll(".tabbar a")];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);if(i>=0)tabs.forEach((a,j)=>a.classList.toggle("on",i===j));}});},{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(s=>io.observe(s));
-try{
-  const s=JSON.parse(localStorage.getItem("saju-order")||"null"); if(s) s.forEach(([id,val])=>{if($(id)&&val)$(id).value=val;});
-  const c=JSON.parse(localStorage.getItem("saju-last")||"null");
-  if(c){$("c-name").value=c.n||"";$("c-date").value=c.d;$("c-time").value=c.t||"";$("c-notime").checked=!!c.x;$("c-time").disabled=!!c.x;drawChart(c.n,c.d,c.x?"":c.t);}
-}catch(_){}
+try{localStorage.removeItem("saju-order");localStorage.removeItem("saju-last");}catch(_){}
 render();
 }
 </script>
