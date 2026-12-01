@@ -83,7 +83,7 @@ textarea{min-height:96px;resize:vertical}
 .pil.me{box-shadow:0 0 0 2px var(--accent)}
 .pl{font-size:12px;color:var(--sub)}
 .pil .hz{font-size:34px;line-height:1.2}
-.hg{font-size:11px;color:var(--sub)}
+.hg{font-size:12px;color:var(--sub)}
 .w0{color:var(--wood)}.w1{color:var(--fire)}.w2{color:var(--earth)}.w3{color:var(--metal)}.w4{color:var(--water)}
 .b0{background:var(--wood)}.b1{background:var(--fire)}.b2{background:var(--earth)}.b3{background:var(--metal)}.b4{background:var(--water)}
 .bars{display:grid;gap:8px;margin-top:16px}
@@ -106,7 +106,7 @@ textarea{min-height:96px;resize:vertical}
 .row .tx .tag{display:inline-block}
 .row .pr{font-weight:800;font-size:16px;white-space:nowrap}
 .row .pr small{display:block;font-size:12px;color:var(--accent);font-weight:700;text-align:right}
-.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;background:var(--accent-soft);color:var(--accent)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;background:var(--accent-soft);color:var(--accent)}
 .feature{margin-top:14px;border-radius:18px;padding:18px;background:linear-gradient(135deg,#1d1d22,#3a3036);color:#fff;display:block;width:100%;border:0;text-align:left;font-family:inherit;cursor:pointer}
 .feature .eyebrow{color:#ffb9a6}
 .feature h3{font-size:19px;font-weight:800;margin-top:4px;line-height:1.4}
@@ -479,7 +479,7 @@ function calcOrder(){
   const people=Math.max(1,Math.min(8,parseInt($("o-people").value)||1));
   const extra=+$("o-extra").value, coupon=$("o-coupon").checked&&p.coupon?p.coupon:0;
   let base, note=[];
-  if(p.people){ base=p.price*Math.max(1,Math.ceil(people/2)); }
+  if(p.people){ const n=Math.max(1,people-1); base=p.price*n; if(n>1) note.push(`본인과 ${n}명 궁합 ${n}건`); }
   else if(people>=3){ base=Math.round(p.price*0.8/100)*100*people; note.push(`가족 ${people}인 20% 할인`); }
   else base=p.price*people;
   if(coupon) note.push(`단골 쿠폰 -${won(coupon)}`);
