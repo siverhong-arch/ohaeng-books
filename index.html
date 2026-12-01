@@ -78,11 +78,30 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .bar b{text-align:right;font-variant-numeric:tabular-nums}
 .empty{display:grid;place-items:center;min-height:360px;text-align:center;color:var(--mute)}
 .ilgan{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.grid3:has(.pd){align-items:start}
+.pd{background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pd.main{border:2px solid var(--seal)}
+.pd-h{padding:22px 22px 14px}.pd-h p{margin:6px 0 0}
+.pd-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.badge{font-size:13px;font-weight:700;color:#fff;background:var(--seal);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.badge.soft{background:color-mix(in srgb,var(--seal) 14%,transparent);color:var(--seal)}
+.toc{border-top:1px solid var(--line)}
+.toc summary{padding:12px 22px;font-size:15px;color:var(--mute);font-weight:500;list-style-position:inside}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc li{counter-increment:t;display:flex;gap:16px;padding:11px 22px;border-top:1px solid var(--line);font-size:15px}
+.toc li::before{content:counter(t);color:var(--mute);min-width:1.2em;font-variant-numeric:tabular-nums}
+.pd-f{margin-top:auto;background:var(--paper);padding:18px 22px 22px;border-top:1px solid var(--line)}
+.pd-f .price{margin:0 0 2px}
+.consent{display:grid;gap:10px;margin-top:14px;font-size:14px;color:var(--mute)}
+.consent label{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+.consent input{width:20px;height:20px;min-height:0;flex:none;margin-top:1px}
+.consent b{color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
 .prod{display:flex;flex-direction:column;gap:8px}
-.prod.main{border:2px solid var(--seal)}
+
 .tag{align-self:flex-start;font-size:13px;color:var(--seal);font-weight:700}
 .meta{font-size:14px;color:var(--mute)}
 .price{font-family:"Gowun Batang",serif;font-size:28px;font-weight:700;white-space:nowrap;margin-top:auto}
@@ -193,14 +212,17 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
         <div><label for="o-payer">입금자명</label><input id="o-payer" placeholder="신청자와 같으면 비워 두세요"></div>
       </div>
       <label class="chk"><input type="checkbox" id="o-coupon"> 당근 단골이에요 (주력 상품 3,000원 할인)</label>
-      <label class="chk"><input type="checkbox" id="o-agree"> 풀이 작성이 시작된 뒤에는 환불이 어렵다는 점을 확인했어요</label>
     </form>
     <aside class="card sum">
       <h3>신청 내용</h3>
       <pre id="o-sum"></pre>
       <div class="total"><span>결제 금액</span><b id="o-total">0원</b></div>
+      <div class="consent">
+        <label><input type="checkbox" id="o-agree"><span>풀이는 입금 확인 후 새로 작성되며, <b>작성이 시작된 뒤에는 환불이 어렵다는 점</b>에 동의해요. 작성 전에는 전액 환불됩니다.</span></label>
+        <label><input type="checkbox" id="o-privacy"><span><b>(필수) 개인정보 수집·이용 동의</b> — 사주 풀이와 PDF 발송을 위해 이름, 성별, 생년월일, 태어난 시간, 이메일을 받습니다. PDF를 보낸 뒤 30일이 지나면 파기해요.</span></label>
+      </div>
       <div class="msg" id="o-msg"></div>
-      <button class="btn red full" id="o-copy" type="button" style="margin-top:8px">신청 내용 복사하기</button>
+      <button class="btn red full" id="o-copy" type="button" style="margin-top:12px" disabled>신청 내용 복사하기</button>
       <div class="btns" id="o-send"></div>
       <ol class="howto">
         <li>위 버튼으로 신청 내용을 복사해요.</li>
@@ -238,27 +260,42 @@ const CONFIG = {
   kakaopay: "",  // 카카오페이 송금코드 링크 (https://qr.kakaopay.com/...)
 };
 const PRODUCTS = [
-  {id:"free", tier:"무료", name:"내 사주 한 장 카드", pages:"이미지 1장", price:0, items:["여덟 글자 명식","오행 분포","일간 성향 한 줄"], free:true},
-  {id:"taste", tier:"입문", name:"2027 신년운세 맛보기", pages:"PDF 10장", price:4900, items:["정미년 총운","상반기·하반기 흐름","한 줄 조언"]},
-  {id:"year", tier:"시즌", name:"2027 신년운세 정식", pages:"PDF 25장", price:9900, items:["총운과 재물·관계·건강","12개월 월별 운세","미리 알아 두면 좋은 달"]},
-  {id:"job", tier:"주력 · 가장 많이 신청", name:"직업·재물운 사주 × MBTI", pages:"PDF 40장", price:14900, coupon:3000, main:true, items:["타고난 적성과 강점","이직·전환에 좋은 시기","재물이 모이는 방식","MBTI와 겹쳐 본 일하는 스타일"]},
-  {id:"match", tier:"관계", name:"궁합 (연인·부부)", pages:"PDF 30장", price:16900, people:2, items:["두 사람의 오행 균형","잘 맞는 점, 부딪히는 점","함께 좋은 시기"]},
-  {id:"full", tier:"프리미엄", name:"평생 사주 종합 + 고민 3개 답변", pages:"PDF 60장", price:29900, items:["명식 전체 해설","10년 단위 대운 흐름","직업·재물·관계·건강","적어 주신 고민 3개 답변"]}
+  {id:"free", tier:"무료", name:"내 사주 한 장 카드", pages:"화면에서 바로", price:0, free:true,
+   desc:"생년월일만 넣으면 나의 여덟 글자와 오행 분포, 일간 성향을 바로 보여 드려요.", toc:[]},
+  {id:"taste", tier:"입문", name:"2027 신년운세 맛보기", pages:"PDF 10장", price:4900, season:true,
+   desc:"내년 한 해의 큰 흐름만 가볍게 먼저 보고 싶은 분께.",
+   toc:["2027 정미년 총운","상반기 흐름","하반기 흐름","미리 알아 두면 좋은 달","한 줄 조언"]},
+  {id:"year", tier:"시즌", name:"2027 신년운세 정식", pages:"PDF 25장", price:9900, season:true,
+   desc:"한 해의 총운과 분야별 운, 입춘부터 열두 달을 한 달씩 짚어 드려요.",
+   toc:["2027년 총운","재물운","직장·일운","애정·관계운","가정운","건강운","열두 달 월별 운세","2027 운을 여는 습관"]},
+  {id:"job", tier:"주력", name:"직업·재물운 사주 × MBTI", pages:"PDF 40장", price:14900, coupon:3000, main:true,
+   desc:"이직할까, 버틸까. 타고난 적성과 돈의 흐름, 움직이기 좋은 때를 MBTI와 겹쳐 읽어 드려요.",
+   toc:["나의 사주 명식과 오행","십신으로 본 일하는 방식","사주 × MBTI 일하는 스타일","잘 맞는 직무와 환경","돈이 들어오는 길, 새는 길","10년 단위 대운","2026~2030 연도별 흐름","2027 월별 이직 타이밍","적어 주신 고민 답변","운을 여는 습관"]},
+  {id:"match", tier:"관계", name:"궁합 (연인·부부)", pages:"PDF 30장", price:16900, people:2,
+   desc:"두 사람의 기운이 어떻게 만나고 부딪히는지, 함께 좋은 시기는 언제인지 풀어 드려요.",
+   toc:["두 사람의 명식","오행 균형과 서로 채워 주는 기운","성향과 대화 방식","잘 맞는 점","부딪히는 점과 푸는 법","함께 좋은 시기 2027~2029","관계를 위한 조언"]},
+  {id:"full", tier:"프리미엄", name:"평생 사주 종합 + 고민 3개 답변", pages:"PDF 60장", price:29900,
+   desc:"타고난 기질부터 평생의 대운까지, 한 권의 책처럼 정리하고 고민 세 가지에 답해 드려요.",
+   toc:["명식 전체 해설","성격과 기질","직업과 재물","애정과 관계","건강 습관","10년 단위 대운 전체","2027 세운과 월운","고민 세 가지 답변"]}
 ];
 const won = n => n.toLocaleString("ko-KR") + "원";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 
 /* ===== 상품 목록 ===== */
-$("plist").innerHTML = PRODUCTS.map(p => `
-  <article class="card prod${p.main?" main":""}">
-    <span class="tag">${esc(p.tier)}</span>
-    <h3>${esc(p.name)}</h3>
-    <span class="meta">${esc(p.pages)}${p.people?" · 2인 기준":""}</span>
-    <ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
-    <div class="price">${p.free?"무료":p.coupon?`<s>${won(p.price)}</s>${won(p.price-p.coupon)}`:won(p.price)}</div>
-    ${p.coupon?`<span class="meta">단골 쿠폰 적용가 · 정가 ${won(p.price)}</span>`:""}
-    <a class="btn ${p.main?"red":"ghost"}" href="${p.free?"#free":"#apply"}" data-pick="${p.id}">${p.free?"지금 바로 보기":"이 상품 신청"}</a>
+$("plist").innerHTML = ["job","year","taste","match","full","free"].map(id=>PRODUCTS.find(x=>x.id===id)).map(p => `
+  <article class="pd${p.main?" main":""}" id="p-${p.id}">
+    <div class="pd-h">
+      <div class="pd-t"><h3>${esc(p.name)}</h3>${p.main?'<span class="badge">가장 많이 신청</span>':p.season?'<span class="badge soft">설 연휴 전까지</span>':""}</div>
+      <p class="meta">${esc(p.tier)} · ${esc(p.pages)}${p.people?" · 2인 기준":""}</p>
+      <p>${esc(p.desc)}</p>
+    </div>
+    ${p.toc.length?`<details class="toc"><summary>목차 ${p.toc.length}개 보기</summary><ol>${p.toc.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></details>`:""}
+    <div class="pd-f">
+      <div class="price">${p.free?"무료":won(p.price)}</div>
+      ${p.coupon?`<span class="meta">당근 단골 쿠폰 쓰면 <b style="color:var(--seal)">${won(p.price-p.coupon)}</b></span>`:""}
+      <a class="btn ${p.main?"red":"ghost"} full" href="${p.free?"#free":"#apply"}" data-pick="${p.id}">${p.free?"지금 바로 보기":"이 상품 신청하기"}</a>
+    </div>
   </article>`).join("");
 
 /* ===== 사주 계산 ===== */
@@ -387,6 +424,8 @@ function render(){
   $("o-sum").classList.toggle("empty",!filled);
   $("o-sum").textContent=filled?lines:"왼쪽 신청서를 채우면\n여기에 신청 내용이 정리돼요.";
   $("o-total").textContent=won(o.total);
+  $("o-copy").disabled=!($("o-agree").checked&&$("o-privacy").checked);
+  $("o-copy").textContent=`신청 내용 복사하기 · ${won(o.total)}`;
   if($("o-sms")) $("o-sms").href=`sms:${tel}?body=${encodeURIComponent(lines)}`;
   try{localStorage.setItem("saju-order",JSON.stringify(["o-prod","o-name","o-sex","o-cal","o-date","o-time","o-mbti","o-partner","o-worry","o-extra","o-people","o-mail","o-payer"].map(id=>[id,$(id).value])));}catch(_){}
   return lines;
@@ -394,9 +433,9 @@ function render(){
 $("of").addEventListener("input",render);
 $("of").addEventListener("change",render);
 $("of").addEventListener("submit",e=>e.preventDefault());
+document.querySelector(".sum").addEventListener("change",render);
 $("o-copy").addEventListener("click",async()=>{
   const miss=[["o-name","이름"],["o-sex","성별"],["o-date","생년월일"],["o-mail","이메일"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
-  if(!$("o-agree").checked) miss.push("환불 규정 확인");
   if(miss.length){$("o-msg").textContent=`${miss.join(", ")}을(를) 먼저 채워 주세요.`;return;}
   const t=render();
   try{await navigator.clipboard.writeText(t);$("o-msg").textContent="복사했어요. 이제 붙여 넣어 보내 주세요.";}
