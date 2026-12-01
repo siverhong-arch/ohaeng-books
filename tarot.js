@@ -112,7 +112,7 @@ const CARD_BACK=`<svg viewBox="0 0 100 150" aria-hidden="true"><defs><linearGrad
   <text x="50" y="134" text-anchor="middle" fill="#f2d79b" fill-opacity=".7" font-family="Noto Serif KR,serif" font-size="6" letter-spacing="2">오행책방</text></svg>`;
 /* 그림: 파멜라 콜먼 스미스의 1909년 원판 타로(퍼블릭 도메인), Wikimedia Commons 원본 스캔. 불러오지 못하면 오행책방 그림으로 대체 */
 const RWS=["00 Fool","01 Magician","02 High Priestess","03 Empress","04 Emperor","05 Hierophant","06 Lovers","07 Chariot","08 Strength","09 Hermit","10 Wheel of Fortune","11 Justice","12 Hanged Man","13 Death","14 Temperance","15 Devil","16 Tower","17 Star","18 Moon","19 Sun","20 Judgement","21 World"];
-const cardImg=i=>`<span class="art">${cardFront(i)}<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent("RWS Tarot "+RWS[i]+".jpg")}?width=330" alt="${TAROT[i][0]} 카드" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
+const cardImg=i=>`<span class="art">${cardFront(i)}<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent("RWS Tarot "+RWS[i]+".jpg")}?width=330" alt="${TAROT[i][0]} 카드" decoding="async" onerror="this.remove()"></span>`;
 const POS=["지금의 나","다가오는 흐름","오늘의 조언"];
 let deck=[], picked=[];
 function shuffleDeck(){
