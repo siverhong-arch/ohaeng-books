@@ -110,13 +110,16 @@ const CARD_BACK=`<svg viewBox="0 0 100 150" aria-hidden="true"><defs><linearGrad
   <circle cx="50" cy="75" r="14" fill="#e2553a"/><circle cx="50" cy="75" r="14" fill="none" stroke="#f2d79b" stroke-width=".8"/>
   <text x="50" y="81" text-anchor="middle" fill="#fff" font-family="Noto Serif KR,serif" font-weight="700" font-size="15">五</text>
   <text x="50" y="134" text-anchor="middle" fill="#f2d79b" fill-opacity=".7" font-family="Noto Serif KR,serif" font-size="6" letter-spacing="2">오행책방</text></svg>`;
+/* 그림: 파멜라 콜먼 스미스의 1909년 원판 타로(퍼블릭 도메인), Wikimedia Commons 원본 스캔. 불러오지 못하면 오행책방 그림으로 대체 */
+const RWS=["00 Fool","01 Magician","02 High Priestess","03 Empress","04 Emperor","05 Hierophant","06 Lovers","07 Chariot","08 Strength","09 Hermit","10 Wheel of Fortune","11 Justice","12 Hanged Man","13 Death","14 Temperance","15 Devil","16 Tower","17 Star","18 Moon","19 Sun","20 Judgement","21 World"];
+const cardImg=i=>`<span class="art">${cardFront(i)}<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent("RWS Tarot "+RWS[i]+".jpg")}?width=330" alt="${TAROT[i][0]} 카드" loading="lazy" decoding="async" onerror="this.remove()"></span>`;
 const POS=["지금의 나","다가오는 흐름","오늘의 조언"];
 let deck=[], picked=[];
 function shuffleDeck(){
   const a=[...Array(22).keys()];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   deck=a.slice(0,12); picked=[];
-  $("t-grid").innerHTML=deck.map((c,k)=>`<button class="tc" type="button" data-k="${k}" aria-label="${k+1}번째 카드 고르기"><span class="in"><span class="bk">${CARD_BACK}</span><span class="ft">${cardFront(c)}</span></span></button>`).join("");
+  $("t-grid").innerHTML=deck.map((c,k)=>`<button class="tc" type="button" data-k="${k}" aria-label="${k+1}번째 카드 고르기"><span class="in"><span class="bk">${CARD_BACK}</span><span class="ft">${cardImg(c)}</span></span></button>`).join("");
   $("t-grid").hidden=false; $("t-res").innerHTML=""; $("t-hint").textContent="마음이 가는 카드 세 장을 차례로 눌러 주세요.";
 }
 function pickCard(k){
@@ -131,7 +134,7 @@ function pickCard(k){
 function showReading(){
   const cs=picked.map(k=>deck[k]);
   $("t-grid").hidden=true;
-  $("t-res").innerHTML=`<div class="t3">${cs.map((c,i)=>`<div><span class="pos">${POS[i]}</span><div class="tf">${cardFront(c)}</div></div>`).join("")}</div>
+  $("t-res").innerHTML=`<div class="t3">${cs.map((c,i)=>`<div><span class="pos">${POS[i]}</span><div class="tf">${cardImg(c)}</div></div>`).join("")}</div>
    <div class="tread">${cs.map((c,i)=>`<div class="tr"><span class="pos">${POS[i]}</span><b>${TAROT[c][0]} · ${TAROT[c][1]}</b><p>${TAROT[c][2]}</p></div>`).join("")}</div>
    <button class="btn mt" type="button" data-open="tarot" data-cards="${cs.map(c=>TAROT[c][0]).join(", ")}">이 카드로 내 고민 자세히 받기 · ${won(P("tarot").price)}</button>
    <button class="btn ghost mt" type="button" id="t-again">다시 섞어서 뽑기</button>`;
