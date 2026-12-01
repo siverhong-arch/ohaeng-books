@@ -103,7 +103,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .total b{font-family:"Gowun Batang",serif;font-size:30px;white-space:nowrap}
 .bank{background:var(--paper);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:10px}
 .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
-.msg{min-height:22px;font-size:14px;color:var(--seal);margin-top:8px}
+.msg{min-height:0;font-size:14px;color:var(--seal);margin-top:8px}.msg:empty{display:none}
+.howto{margin:16px 0 0;padding-left:20px;font-size:15px;color:var(--mute)}.howto li{margin-bottom:6px}
+.sum pre.empty{color:var(--mute)}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:700;min-height:28px}
 details p{margin:10px 0 0;color:var(--mute)}
@@ -196,11 +198,16 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
     <aside class="card sum">
       <h3>신청 내용</h3>
       <pre id="o-sum"></pre>
-      <div class="total"><span>입금하실 금액</span><b id="o-total">0원</b></div>
-      <div class="bank" id="o-bank"></div>
-      <div class="btns"><button class="btn red" id="o-copy" type="button">신청 내용 복사</button><a class="btn ghost" id="o-sms" href="#">문자로 보내기</a></div>
+      <div class="total"><span>결제 금액</span><b id="o-total">0원</b></div>
       <div class="msg" id="o-msg"></div>
-      <p class="note" id="o-contact"></p>
+      <button class="btn red full" id="o-copy" type="button" style="margin-top:8px">신청 내용 복사하기</button>
+      <div class="btns" id="o-send"></div>
+      <ol class="howto">
+        <li>위 버튼으로 신청 내용을 복사해요.</li>
+        <li id="o-where">당근 채팅에 붙여 넣어 보내 주세요.</li>
+        <li id="o-paystep">입금 계좌를 채팅으로 안내해 드려요. 입금이 확인되면 24시간 안에 PDF를 보내 드립니다.</li>
+      </ol>
+      <div class="bank" id="o-bank" hidden></div>
     </aside>
   </div>
 </div></section>
@@ -223,12 +230,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 /* ===== 운영 정보: 여기만 바꾸면 됩니다 ===== */
 const CONFIG = {
   brand: "오행책방",
-  bank: "○○은행 000-0000-0000-00",
-  holder: "김○○",
-  phone: "010-0000-0000",
-  email: "sample@example.com",
+  bank: "",      // 예: "카카오뱅크 3333-00-0000000" (비워 두면 '접수 후 안내'로 표시)
+  holder: "",    // 예금주
+  phone: "",     // 문자 받을 번호 (비워 두면 문자 버튼 숨김)
+  email: "",     // 문의 이메일 (비워 두면 숨김)
+  daangn: "",    // 당근 비즈프로필 주소
   kakaopay: "",  // 카카오페이 송금코드 링크 (https://qr.kakaopay.com/...)
-  sample: true   // 실제 정보로 바꾼 뒤 false로
 };
 const PRODUCTS = [
   {id:"free", tier:"무료", name:"내 사주 한 장 카드", pages:"이미지 1장", price:0, items:["여덟 글자 명식","오행 분포","일간 성향 한 줄"], free:true},
@@ -330,12 +337,18 @@ const MBTI="ISTJ ISFJ INFJ INTJ ISTP ISFP INFP INTP ESTP ESFP ENFP ENTP ESTJ ESF
 $("o-mbti").innerHTML+=MBTI.map(t=>`<option>${t}</option>`).join("");
 $("o-prod").innerHTML=PRODUCTS.filter(p=>!p.free).map(p=>`<option value="${p.id}">${esc(p.name)} · ${won(p.price)}</option>`).join("");
 $("o-prod").value="job";
-$("o-bank").innerHTML=`입금 계좌 <b>${esc(CONFIG.bank)}</b> (예금주 ${esc(CONFIG.holder)})${CONFIG.sample?'<div class="note">계좌·연락처는 예시입니다.</div>':""}
-  <a class="btn full" id="o-kpay" href="${esc(CONFIG.kakaopay||"#apply")}" style="background:#fee500;border-color:#fee500;color:#191919;margin-top:10px">카카오페이로 송금하기</a>
-  <div class="note" style="margin-top:6px">카카오페이 화면에서 위 금액을 직접 입력해 주세요. 계좌이체도 똑같이 받습니다.</div>`;
-if(!CONFIG.kakaopay) $("o-kpay").addEventListener("click",e=>{e.preventDefault();$("o-msg").textContent="카카오페이 송금 링크를 준비 중이에요. 지금은 계좌이체로 부탁드려요.";});
-$("o-contact").textContent=`문자 ${CONFIG.phone} · 이메일 ${CONFIG.email}`;
-$("foot").innerHTML=`<p class="serif" style="font-size:18px;color:var(--ink)">${esc(CONFIG.brand)}</p><p>문의 ${esc(CONFIG.phone)} · ${esc(CONFIG.email)}</p><p>사주 풀이는 재미와 자기 성찰을 위한 참고 자료이며, 의료·법률·투자 조언이 아닙니다.</p>`;
+const tel=CONFIG.phone.replace(/[^0-9]/g,"");
+if(CONFIG.bank){
+  $("o-bank").hidden=false;
+  $("o-bank").innerHTML=`입금 계좌 <b>${esc(CONFIG.bank)}</b>${CONFIG.holder?` (예금주 ${esc(CONFIG.holder)})`:""}${CONFIG.kakaopay?`<a class="btn full" href="${esc(CONFIG.kakaopay)}" style="background:#fee500;border-color:#fee500;color:#191919;margin-top:10px">카카오페이로 송금하기</a>`:""}`;
+  $("o-paystep").textContent="아래 계좌나 카카오페이로 입금해 주세요. 입금이 확인되면 24시간 안에 PDF를 보내 드립니다.";
+}
+$("o-send").innerHTML=[
+  CONFIG.daangn?`<a class="btn ghost" href="${esc(CONFIG.daangn)}">당근 채팅 열기</a>`:"",
+  tel?`<a class="btn ghost" id="o-sms" href="sms:${tel}">문자로 보내기</a>`:""
+].join("");
+if(tel) $("o-where").textContent=`당근 채팅이나 문자(${CONFIG.phone})로 보내 주세요.`;
+$("foot").innerHTML=`<p class="serif" style="font-size:18px;color:var(--ink)">${esc(CONFIG.brand)}</p>${(CONFIG.phone||CONFIG.email)?`<p>문의 ${esc([CONFIG.phone,CONFIG.email].filter(Boolean).join(" · "))}</p>`:"<p>문의는 당근 채팅으로 편하게 남겨 주세요.</p>"}<p>사주 풀이는 재미와 자기 성찰을 위한 참고 자료이며, 의료·법률·투자 조언이 아닙니다.</p>`;
 
 function calcOrder(){
   const p=PRODUCTS.find(x=>x.id===$("o-prod").value);
@@ -354,25 +367,27 @@ function render(){
   $("o-partner-box").hidden=!(o.p.people||o.people>1);
   $("o-time").disabled=$("o-notime").checked;
   const v=id=>$(id).value.trim();
+  const t=$("o-notime").checked?"모름":v("o-time");
   const lines=[
     `[${CONFIG.brand} 신청서]`,
     `상품: ${o.p.name}`,
-    `이름: ${v("o-name")||"(미입력)"} / ${v("o-sex")||"성별 미입력"}`,
-    `생년월일: ${v("o-cal")} ${v("o-date")||"(미입력)"}`,
-    `태어난 시간: ${$("o-notime").checked?"모름":(v("o-time")||"(미입력)")}`,
+    v("o-name")?`이름: ${v("o-name")}${v("o-sex")?" / "+v("o-sex"):""}`:null,
+    v("o-date")?`생년월일: ${v("o-cal")} ${v("o-date")}`:null,
+    t?`태어난 시간: ${t}`:null,
     v("o-mbti")?`MBTI: ${v("o-mbti")}`:null,
     o.people>1?`인원: ${o.people}명`:null,
     v("o-partner")&&!$("o-partner-box").hidden?`함께 볼 분:\n${v("o-partner")}`:null,
-    `고민: ${v("o-worry")||"(없음)"}`,
-    `이메일: ${v("o-mail")||"(미입력)"}`,
-    `입금자명: ${v("o-payer")||v("o-name")||"(미입력)"}`,
+    v("o-worry")?`고민: ${v("o-worry")}`:null,
+    v("o-mail")?`PDF 받을 이메일: ${v("o-mail")}`:null,
+    v("o-payer")?`입금자명: ${v("o-payer")}`:null,
     o.note.length?`적용: ${o.note.join(", ")}`:null,
-    `입금 금액: ${won(o.total)}`,
-    `환불 규정 확인: ${$("o-agree").checked?"예":"아니오"}`
+    `결제 금액: ${won(o.total)}`
   ].filter(Boolean).join("\n");
-  $("o-sum").textContent=lines;
+  const filled=["o-name","o-date","o-mail"].some(id=>v(id));
+  $("o-sum").classList.toggle("empty",!filled);
+  $("o-sum").textContent=filled?lines:"왼쪽 신청서를 채우면\n여기에 신청 내용이 정리돼요.";
   $("o-total").textContent=won(o.total);
-  $("o-sms").href=`sms:${CONFIG.phone.replace(/-/g,"")}?body=${encodeURIComponent(lines)}`;
+  if($("o-sms")) $("o-sms").href=`sms:${tel}?body=${encodeURIComponent(lines)}`;
   try{localStorage.setItem("saju-order",JSON.stringify(["o-prod","o-name","o-sex","o-cal","o-date","o-time","o-mbti","o-partner","o-worry","o-extra","o-people","o-mail","o-payer"].map(id=>[id,$(id).value])));}catch(_){}
   return lines;
 }
@@ -384,7 +399,7 @@ $("o-copy").addEventListener("click",async()=>{
   if(!$("o-agree").checked) miss.push("환불 규정 확인");
   if(miss.length){$("o-msg").textContent=`${miss.join(", ")}을(를) 먼저 채워 주세요.`;return;}
   const t=render();
-  try{await navigator.clipboard.writeText(t);$("o-msg").textContent="복사했어요. 당근 채팅이나 문자에 붙여 넣어 보내 주세요.";}
+  try{await navigator.clipboard.writeText(t);$("o-msg").textContent="복사했어요. 이제 붙여 넣어 보내 주세요.";}
   catch(_){$("o-msg").textContent="자동 복사가 안 돼요. 위 신청 내용을 길게 눌러 복사해 주세요.";}
 });
 document.addEventListener("click",e=>{
