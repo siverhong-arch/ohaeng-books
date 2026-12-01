@@ -55,6 +55,7 @@ h1,h2,h3,p{margin:0}
 .btn.ghost{background:var(--soft);color:var(--ink)}
 .btn.small{min-height:44px;width:auto;font-size:15px;padding:0 16px}
 .btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.wait{opacity:.55}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 /* quick icons */
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;margin-top:20px}
@@ -122,7 +123,7 @@ textarea{min-height:96px;resize:vertical}
 .step span{display:block;font-size:14px;color:var(--sub)}
 /* order */
 .sumbox{margin-top:18px;background:var(--soft);border-radius:16px;padding:16px}
-.sumbox pre{margin:0;white-space:pre-wrap;font:14px/1.75 "Noto Sans KR",sans-serif;color:var(--ink)}
+.sumbox pre{margin:0;-webkit-user-select:text;user-select:text;white-space:pre-wrap;font:14px/1.75 "Noto Sans KR",sans-serif;color:var(--ink)}
 .sumbox pre.empty{color:var(--sub)}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
 .total span{font-size:15px;color:var(--sub)}
@@ -286,7 +287,7 @@ footer b{color:var(--ink);font-size:15px}
       <label class="chk"><input type="checkbox" id="o-privacy"><span><b>(필수) 개인정보 수집·이용 동의</b> · 풀이와 PDF 발송을 위해 이름, 성별, 생년월일, 태어난 시간, 이메일을 받아요. PDF를 보낸 뒤 30일이 지나면 파기합니다.</span></label>
     </div>
     <div class="msg" id="o-msg"></div>
-    <button class="btn mt" id="o-copy" type="button" disabled>신청 내용 복사하기</button>
+    <button class="btn mt" id="o-copy" type="button">신청 내용 복사하기</button>
     <div class="sendrow" id="o-send"></div>
     <div class="bank" id="o-bank" hidden></div>
     <p class="desc" id="o-where" style="margin-top:12px;font-size:14px">복사한 내용을 당근 채팅에 붙여 넣어 보내 주세요. 입금 계좌는 채팅으로 안내해 드려요.</p>
@@ -510,7 +511,7 @@ function render(){
   $("o-sum").classList.toggle("empty",!filled);
   $("o-sum").textContent=filled?lines:"위 신청서를 채우면\n여기에 신청 내용이 정리돼요.";
   $("o-total").textContent=won(o.total);
-  $("o-copy").disabled=!($("o-agree").checked&&$("o-privacy").checked);
+  $("o-copy").classList.toggle("wait",!($("o-agree").checked&&$("o-privacy").checked));
   $("o-copy").textContent=`신청 내용 복사하기 · ${won(o.total)}`;
   if($("o-sms")) $("o-sms").href=`sms:${tel}?body=${encodeURIComponent(lines)}`;
   return lines;
@@ -519,12 +520,22 @@ $("of").addEventListener("input",render);
 $("of").addEventListener("change",render);
 $("of").addEventListener("submit",e=>e.preventDefault());
 $("consent").addEventListener("change",render);
+function copyText(t){
+  // 1) 표준 클립보드  2) 예전 방식(execCommand)  둘 다 실패하면 false
+  const legacy=()=>{try{const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand("copy");ta.remove();return ok;}catch(_){return false;}};
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(()=>true,()=>legacy());}
+  return Promise.resolve(legacy());
+}
 $("o-copy").addEventListener("click",async()=>{
   const miss=[["o-name","이름"],["o-sex","성별"],["o-date","생년월일"],["o-mail","이메일"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
   if(miss.length){$("o-msg").textContent=`${miss.join(", ")}을(를) 먼저 채워 주세요.`;return;}
+  if(!($("o-agree").checked&&$("o-privacy").checked)){$("o-msg").textContent="위의 동의 두 가지에 체크해 주세요.";$("consent").scrollIntoView({block:"center"});return;}
   const t=render();
-  try{await navigator.clipboard.writeText(t);$("o-msg").textContent="복사했어요. 당근 채팅에 붙여 넣어 보내 주세요.";}
-  catch(_){$("o-msg").textContent="자동 복사가 안 돼요. 위 신청 내용을 길게 눌러 복사해 주세요.";}
+  if(await copyText(t)){$("o-msg").textContent="복사했어요. 당근 채팅에 붙여 넣어 보내 주세요.";return;}
+  // 복사가 막힌 브라우저(카톡·당근 안 브라우저 등): 내용을 선택해 두고 길게 눌러 복사하도록 안내
+  const pre=$("o-sum"); const r=document.createRange(); r.selectNodeContents(pre); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  pre.scrollIntoView({block:"center"});
+  $("o-msg").textContent="이 브라우저는 자동 복사를 막아요. 선택된 신청 내용을 길게 눌러 '복사'를 눌러 주세요.";
 });
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){ closeSheet(); return; }
