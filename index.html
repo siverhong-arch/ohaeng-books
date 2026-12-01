@@ -498,42 +498,92 @@ const TAROT = [
  ["세계","완성","한 바퀴를 잘 마쳤어요. 마무리를 축하하고 다음 무대를 준비하세요.","ring"]
 ];
 const ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
-const CARD_BG=[["#2f8a5a","#1f5e3d"],["#e2553a","#a83a24"],["#c08a2a","#8a6219"],["#7b8494","#4f5663"],["#2e5da8","#1d3d72"]];
+const CARD_BG=[["#3f9c6b","#123d29"],["#e86a4c","#5a1a10"],["#d6a243","#4d3510"],["#9aa3b4","#2b303b"],["#4a7cd0","#0f2448"]];
+/* 상징: 금색 선(stroke) + 반투명 채움, 100x150 좌표, 중심 (50,84) */
 const MOTIF={
- leaf:'<path d="M50 92c-18-10-22-34-4-52 6 20 22 30 4 52z"/><path d="M50 92V58"/>',
- inf:'<path d="M30 66c0-10 14-10 20 0s20 10 20 0-14-10-20 0-20 10-20 0z"/>',
- moon:'<path d="M58 44a22 22 0 1 0 0 44 18 18 0 1 1 0-44z"/>',
- crown:'<path d="M30 82V56l10 10 10-16 10 16 10-10v26z"/><circle cx="50" cy="46" r="3"/>',
- square:'<rect x="34" y="48" width="32" height="36" rx="3"/><path d="M34 60h32"/>',
- key:'<circle cx="50" cy="50" r="9"/><path d="M50 59v28M50 78h8M50 86h6"/>',
- heart:'<path d="M50 88s-20-12-20-26a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 14-20 26-20 26z"/>',
- arrow:'<path d="M30 80 70 48M54 46h16v16"/>',
- flame:'<path d="M50 90c-14 0-18-14-10-24 2 6 6 8 8 6-4-12 4-22 10-26-2 10 12 16 8 32-2 8-8 12-16 12z"/>',
- lamp:'<path d="M42 56h16l-3 22H45z"/><path d="M50 56v-8M46 82h8"/><circle cx="50" cy="66" r="3"/>',
- wheel:'<circle cx="50" cy="66" r="20"/><circle cx="50" cy="66" r="4"/><path d="M50 46v40M30 66h40M36 52l28 28M64 52 36 80"/>',
- scale:'<path d="M50 46v40M36 86h28M32 54h36"/><path d="M32 54l-6 14h12zM68 54l-6 14h12z"/>',
- tri:'<path d="M50 88 32 54h36z"/><circle cx="50" cy="66" r="3"/>',
- wave:'<path d="M28 62c6-6 10-6 16 0s10 6 16 0 10-6 16 0M28 76c6-6 10-6 16 0s10 6 16 0 10-6 16 0"/>',
- cup:'<path d="M36 50h28c0 18-6 24-14 24s-14-6-14-24zM50 74v12M42 86h16"/>',
- chain:'<rect x="32" y="56" width="18" height="12" rx="6"/><rect x="50" y="64" width="18" height="12" rx="6"/>',
- tower:'<path d="M40 88V54h20v34M38 54h24l-4-8H42z"/><path d="M62 40l-6 10h6l-6 10"/>',
- star:'<path d="M50 44l6 14 15 1-11 10 4 15-14-8-14 8 4-15-11-10 15-1z"/>',
- moon2:'<circle cx="50" cy="62" r="18"/><path d="M58 50a14 14 0 1 0 0 24 12 12 0 0 1 0-24z" fill="currentColor"/>',
- sun:'<circle cx="50" cy="66" r="12"/><path d="M50 44v8M50 80v8M28 66h8M64 66h8M35 51l6 6M59 75l6 6M65 51l-6 6M41 75l-6 6"/>',
- bell:'<path d="M38 80c0-16 2-28 12-28s12 12 12 28zM34 80h32M50 52v-6M47 86h6"/>',
- ring:'<ellipse cx="50" cy="66" rx="18" ry="22"/><path d="M44 46c-4-2-6 2-4 4M56 46c4-2 6 2 4 4"/>'
+ leaf:`<path d="M24 118c10-4 18-4 26 0s18 4 26 0" class="s"/><circle cx="50" cy="66" r="9" class="f"/><path d="M44 62l4 4 8-8" class="s"/>
+  <path d="M50 110c-2-14 2-26 14-34" class="s"/><path d="M64 76c4 8 0 16-8 18-2-8 2-15 8-18z" class="f"/><path d="M42 98c-8-2-12-8-10-14 8 0 12 6 10 14z" class="f"/>
+  <path d="M30 76l3 6M70 58l4-3M36 54l2 4" class="t"/>`,
+ inf:`<path d="M34 60c0-8 10-8 16 0s16 8 16 0-10-8-16 0-16 8-16 0z" class="s"/><path d="M50 72v34" class="s"/><path d="M44 76l6-6 6 6" class="s"/>
+  <rect x="30" y="104" width="40" height="8" rx="2" class="f"/><circle cx="36" cy="100" r="3" class="f"/><path d="M48 100h6l-1 4h-4z" class="f"/><path d="M62 96l4 8M66 96l-4 8" class="s"/>`,
+ moon:`<path d="M60 52a22 22 0 1 0 0 40 17 17 0 1 1 0-40z" class="f"/><path d="M60 52a22 22 0 1 0 0 40 17 17 0 1 1 0-40z" class="s"/>
+  <path d="M30 112V82h6v30M64 112V82h6v30" class="s"/><path d="M29 82h8M63 82h8" class="s"/><path d="M36 112h28" class="t"/><circle cx="66" cy="62" r="1.5" class="d"/><circle cx="72" cy="70" r="1" class="d"/>`,
+ crown:`<path d="M30 96l4-26 9 11 7-17 7 17 9-11 4 26z" class="f"/><path d="M30 96l4-26 9 11 7-17 7 17 9-11 4 26z" class="s"/><path d="M30 100h40" class="s"/>
+  <circle cx="50" cy="60" r="3" class="d"/><circle cx="34" cy="68" r="2" class="d"/><circle cx="66" cy="68" r="2" class="d"/>
+  <path d="M28 114c6-6 10-6 14 0M44 114c6-8 10-8 14 0M60 114c4-5 8-5 12 0" class="t"/>`,
+ square:`<path d="M34 112V72l16-10 16 10v40z" class="f"/><path d="M34 112V72l16-10 16 10v40z" class="s"/><path d="M42 112V90h16v22M34 80h32" class="s"/>
+  <path d="M30 60l6-6 6 6M58 60l6-6 6 6" class="t"/><circle cx="50" cy="74" r="2.5" class="d"/>`,
+ key:`<circle cx="42" cy="66" r="9" class="f"/><circle cx="42" cy="66" r="9" class="s"/><circle cx="42" cy="66" r="3" class="s"/><path d="M48 72l20 20M60 84l5-5M65 89l5-5" class="s"/>
+  <circle cx="58" cy="66" r="9" class="s" transform="rotate(90 58 66)" opacity=".5"/><path d="M36 104h28M40 112h20" class="t"/>`,
+ heart:`<path d="M50 104S28 90 28 74a11 11 0 0 1 22-5 11 11 0 0 1 22 5c0 16-22 30-22 30z" class="f"/><path d="M50 104S28 90 28 74a11 11 0 0 1 22-5 11 11 0 0 1 22 5c0 16-22 30-22 30z" class="s"/>
+  <path d="M50 58V46M44 50l6-6 6 6" class="s"/><path d="M36 74c0-5 4-8 8-7" class="t"/><path d="M24 114h52" class="t"/>`,
+ arrow:`<path d="M30 104h40l-4-14H34z" class="f"/><path d="M30 104h40l-4-14H34z" class="s"/><circle cx="36" cy="108" r="5" class="s"/><circle cx="64" cy="108" r="5" class="s"/>
+  <path d="M40 90V70h20v20M38 70h24" class="s"/><path d="M50 70V54M44 58l6-6 6 6" class="s"/><path d="M46 78h8" class="t"/>`,
+ flame:`<path d="M50 110c-15 0-20-15-11-26 2 6 6 9 8 7-4-13 4-24 11-28-2 11 13 17 9 35-2 8-9 12-17 12z" class="f"/><path d="M50 110c-15 0-20-15-11-26 2 6 6 9 8 7-4-13 4-24 11-28-2 11 13 17 9 35-2 8-9 12-17 12z" class="s"/>
+  <path d="M50 104c-6 0-8-6-4-11 1 3 3 3 4 2-1-6 2-9 5-11 0 5 5 8 3 14-1 4-4 6-8 6z" class="s"/><path d="M34 60c0 0 4-2 6 2s6 2 6 2" class="t"/>`,
+ lamp:`<path d="M44 66h12l-2 4h-8z" class="s"/><path d="M42 70h16l-3 20H45z" class="f"/><path d="M42 70h16l-3 20H45z" class="s"/><path d="M50 66v-8M46 94h8" class="s"/>
+  <path d="M50 76l2 4-2 4-2-4z" class="d"/><path d="M62 52v60M60 52h4" class="s"/><path d="M40 112l-6-6M60 112l6-6" class="t"/>`,
+ wheel:`<circle cx="50" cy="82" r="24" class="f"/><circle cx="50" cy="82" r="24" class="s"/><circle cx="50" cy="82" r="16" class="s"/><circle cx="50" cy="82" r="4" class="d"/>
+  <path d="M50 58v48M26 82h48M33 65l34 34M67 65 33 99" class="t"/><circle cx="50" cy="58" r="2" class="d"/><circle cx="74" cy="82" r="2" class="d"/><circle cx="50" cy="106" r="2" class="d"/><circle cx="26" cy="82" r="2" class="d"/>`,
+ scale:`<path d="M50 54v54M38 110h24M28 66h44" class="s"/><circle cx="50" cy="54" r="3" class="d"/>
+  <path d="M28 66l-7 16h14z" class="f"/><path d="M28 66l-7 16h14zM72 66l-7 16h14z" class="s"/><path d="M72 66l-7 16h14z" class="f"/><path d="M21 82h14M65 82h14" class="s"/>`,
+ tri:`<path d="M30 54h40" class="s"/><path d="M50 54v18" class="s"/><path d="M50 108 34 76h32z" class="f"/><path d="M50 108 34 76h32z" class="s"/>
+  <circle cx="50" cy="114" r="5" class="d"/><path d="M42 114a8 8 0 0 0 16 0" class="t"/><path d="M36 66l-4-4M64 66l4-4" class="t"/>`,
+ wave:`<path d="M58 52c-8 4-10 12-6 18 6-2 10-10 6-18z" class="f"/><path d="M52 70v8" class="s"/>
+  <path d="M22 88c7-6 11-6 18 0s11 6 18 0 11-6 18 0M22 100c7-6 11-6 18 0s11 6 18 0 11-6 18 0M22 112c7-6 11-6 18 0s11 6 18 0 11-6 18 0" class="s"/>
+  <circle cx="38" cy="62" r="7" class="s" opacity=".7"/>`,
+ cup:`<path d="M30 62h18c0 14-4 20-9 20s-9-6-9-20z" class="f"/><path d="M52 62h18c0 14-4 20-9 20s-9-6-9-20z" class="f"/>
+  <path d="M30 62h18c0 14-4 20-9 20s-9-6-9-20zM52 62h18c0 14-4 20-9 20s-9-6-9-20zM39 82v12M61 82v12M34 94h10M56 94h10" class="s"/>
+  <path d="M44 72c4 6 8 6 12 0" class="t"/><path d="M28 110h44" class="t"/>`,
+ chain:`<path d="M34 54l6 10 10-6 10 6 6-10-4 18H38z" class="f"/><path d="M34 54l6 10 10-6 10 6 6-10-4 18H38z" class="s"/>
+  <rect x="30" y="84" width="16" height="10" rx="5" class="s"/><rect x="42" y="90" width="16" height="10" rx="5" class="s"/><rect x="54" y="84" width="16" height="10" rx="5" class="s"/><path d="M30 112h40" class="t"/>`,
+ tower:`<path d="M40 112V66h20v46" class="f"/><path d="M40 112V66h20v46M37 66h26l-3-8H40z" class="s"/><path d="M45 76h4v6h-4zM51 90h4v6h-4zM45 100h4v6h-4z" class="d"/>
+  <path d="M66 46l-8 12h7l-8 12" class="s"/><path d="M34 70l-6 6M66 82l7 4M30 96l-6 2" class="t"/>`,
+ star:`<path d="M50 54l7 16 17 1-13 11 5 17-16-9-16 9 5-17-13-11 17-1z" class="f"/><path d="M50 54l7 16 17 1-13 11 5 17-16-9-16 9 5-17-13-11 17-1z" class="s"/>
+  <path d="M28 56l1.5 3 3 .5-2.2 2 .6 3-2.9-1.6-2.9 1.6.6-3-2.2-2 3-.5zM72 60l1.2 2.5 2.6.4-1.9 1.7.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.7 2.6-.4z" class="d"/>
+  <path d="M26 110c8-4 16-4 24 0s16 4 24 0" class="t"/>`,
+ moon2:`<circle cx="50" cy="72" r="18" class="f"/><circle cx="50" cy="72" r="18" class="s"/><path d="M58 58a14 14 0 1 0 0 28 11 11 0 0 1 0-28z" class="d"/>
+  <path d="M28 114V96h6v18M66 114V96h6v18" class="s"/><path d="M50 114c-4-6 4-10 0-16" class="t"/><circle cx="34" cy="62" r="1" class="d"/><circle cx="70" cy="56" r="1" class="d"/>`,
+ sun:`<circle cx="50" cy="78" r="14" class="f"/><circle cx="50" cy="78" r="14" class="s"/><circle cx="50" cy="78" r="8" class="s"/>
+  <path d="M50 52v8M50 96v8M24 78h8M68 78h8M32 60l6 6M62 90l6 6M68 60l-6 6M38 90l-6 6" class="s"/><path d="M41 56l2 5M59 56l-2 5M28 70l5 2M72 70l-5 2" class="t"/>
+  <path d="M26 114c8-3 16-3 24 0s16 3 24 0" class="t"/>`,
+ bell:`<path d="M36 98c0-18 3-32 14-32s14 14 14 32z" class="f"/><path d="M36 98c0-18 3-32 14-32s14 14 14 32zM32 98h36M50 66v-8M46 104h8" class="s"/>
+  <path d="M28 60l6 4M72 60l-6 4M26 74h6M68 74h6" class="t"/><circle cx="50" cy="56" r="2.5" class="d"/>`,
+ ring:`<ellipse cx="50" cy="82" rx="20" ry="26" class="f"/><ellipse cx="50" cy="82" rx="20" ry="26" class="s"/><ellipse cx="50" cy="82" rx="14" ry="20" class="t"/>
+  <path d="M42 58c-4-3-8 0-6 4M58 58c4-3 8 0 6 4M42 106c-4 3-8 0-6-4M58 106c4 3 8 0 6-4" class="s"/><path d="M50 72l2 6-2 6-2-6z" class="d"/>`
 };
+function rnd(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
 function cardFront(i){
-  const [n,kw,,m]=TAROT[i]; const [c1,c2]=CARD_BG[i%5];
-  return `<svg viewBox="0 0 100 150" aria-hidden="true"><defs><linearGradient id="tg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-  <rect x="1" y="1" width="98" height="148" rx="10" fill="url(#tg${i})"/><rect x="6" y="6" width="88" height="138" rx="7" fill="none" stroke="#fff" stroke-opacity=".45"/>
-  <text x="50" y="26" text-anchor="middle" fill="#fff" font-family="Noto Serif KR,serif" font-weight="700" font-size="11">${ROMAN[i]}</text>
-  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" color="#fff" transform="translate(0,6)">${MOTIF[m]}</g>
-  <text x="50" y="132" text-anchor="middle" fill="#fff" font-family="Noto Sans KR,sans-serif" font-weight="700" font-size="${n.length>5?9:11}">${n}</text></svg>`;
+  const [n,,,m]=TAROT[i]; const [c1,c2]=CARD_BG[i%5]; const r=rnd(i+3);
+  const stars=Array.from({length:14},()=>`<circle cx="${(20+r()*60).toFixed(1)}" cy="${(40+r()*40).toFixed(1)}" r="${(.4+r()*.9).toFixed(2)}" fill="#fff" opacity="${(.35+r()*.5).toFixed(2)}"/>`).join("");
+  return `<svg viewBox="0 0 100 150" aria-hidden="true"><defs>
+   <radialGradient id="tg${i}" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+   <linearGradient id="tb${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232338"/><stop offset="1" stop-color="#14141f"/></linearGradient>
+   <clipPath id="tc${i}"><path d="M16 128V56a34 34 0 0 1 68 0v72z"/></clipPath></defs>
+   <style>.s{fill:none;stroke:#f2d79b;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.t{fill:none;stroke:#f2d79b;stroke-width:1;stroke-linecap:round;opacity:.7}.f{fill:#f2d79b;opacity:.22}.d{fill:#f2d79b}</style>
+   <rect x="0.5" y="0.5" width="99" height="149" rx="8" fill="url(#tb${i})"/>
+   <rect x="4" y="4" width="92" height="142" rx="6" fill="none" stroke="#f2d79b" stroke-opacity=".75" stroke-width=".8"/>
+   <rect x="7" y="7" width="86" height="136" rx="4" fill="none" stroke="#f2d79b" stroke-opacity=".35" stroke-width=".5"/>
+   ${[[10,10],[90,10],[10,140],[90,140]].map(([x,y])=>`<path d="M${x} ${y-3}l1.2 1.8 1.8 1.2-1.8 1.2-1.2 1.8-1.2-1.8-1.8-1.2 1.8-1.2z" fill="#f2d79b" opacity=".8"/>`).join("")}
+   <path d="M16 128V56a34 34 0 0 1 68 0v72z" fill="url(#tg${i})"/>
+   <g clip-path="url(#tc${i})">${stars}<circle cx="50" cy="80" r="30" fill="#fff" opacity=".07"/><circle cx="50" cy="80" r="20" fill="#fff" opacity=".06"/>
+    <path d="M10 120c14-8 26-8 40-2s28 6 40-2v20H10z" fill="#000" opacity=".28"/><path d="M10 126c16-5 30-5 44 0s26 4 36 0v10H10z" fill="#000" opacity=".25"/></g>
+   <path d="M16 128V56a34 34 0 0 1 68 0v72z" fill="none" stroke="#f2d79b" stroke-width="1.2"/>
+   <path d="M20 128V57a30 30 0 0 1 60 0v71" fill="none" stroke="#f2d79b" stroke-opacity=".35" stroke-width=".6"/>
+   <rect x="38" y="11" width="24" height="11" rx="5.5" fill="#14141f" stroke="#f2d79b" stroke-width=".8"/>
+   <text x="50" y="19.5" text-anchor="middle" fill="#f2d79b" font-family="Noto Serif KR,serif" font-weight="700" font-size="7">${ROMAN[i]}</text>
+   <g>${MOTIF[m]}</g>
+   <path d="M14 131h72" stroke="#f2d79b" stroke-opacity=".6" stroke-width=".6"/>
+   <text x="50" y="141" text-anchor="middle" fill="#f6e6c2" font-family="Noto Serif KR,serif" font-weight="700" font-size="${n.length>5?7.5:9}" letter-spacing=".5">${n}</text></svg>`;
 }
-const CARD_BACK=`<svg viewBox="0 0 100 150" aria-hidden="true"><rect x="1" y="1" width="98" height="148" rx="10" fill="#1d1d22"/><rect x="6" y="6" width="88" height="138" rx="7" fill="none" stroke="#e8b98a" stroke-opacity=".6"/>
-  <g stroke="#e8b98a" stroke-opacity=".35" fill="none"><circle cx="50" cy="75" r="30"/><circle cx="50" cy="75" r="22"/><path d="M50 30v12M50 108v12M14 75h12M74 75h12"/></g>
-  <rect x="38" y="63" width="24" height="24" rx="6" fill="#e2553a"/><text x="50" y="81" text-anchor="middle" fill="#fff" font-family="Noto Serif KR,serif" font-weight="700" font-size="15">五</text></svg>`;
+const CARD_BACK=`<svg viewBox="0 0 100 150" aria-hidden="true"><defs><linearGradient id="bkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26263c"/><stop offset="1" stop-color="#121220"/></linearGradient>
+  <pattern id="bkp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 0l5 5-5 5-5-5z" fill="none" stroke="#f2d79b" stroke-opacity=".12" stroke-width=".6"/></pattern></defs>
+  <rect x=".5" y=".5" width="99" height="149" rx="8" fill="url(#bkg)"/><rect x="6" y="6" width="88" height="138" rx="5" fill="url(#bkp)"/>
+  <rect x="4" y="4" width="92" height="142" rx="6" fill="none" stroke="#f2d79b" stroke-opacity=".7" stroke-width=".8"/>
+  <g fill="none" stroke="#f2d79b" stroke-opacity=".55" stroke-width=".7"><circle cx="50" cy="75" r="28"/><circle cx="50" cy="75" r="22"/><path d="M50 40v10M50 100v10M15 75h10M75 75h10M29 54l6 6M65 90l6 6M71 54l-6 6M35 90l-6 6"/></g>
+  <circle cx="50" cy="75" r="14" fill="#e2553a"/><circle cx="50" cy="75" r="14" fill="none" stroke="#f2d79b" stroke-width=".8"/>
+  <text x="50" y="81" text-anchor="middle" fill="#fff" font-family="Noto Serif KR,serif" font-weight="700" font-size="15">五</text>
+  <text x="50" y="134" text-anchor="middle" fill="#f2d79b" fill-opacity=".7" font-family="Noto Serif KR,serif" font-size="6" letter-spacing="2">오행책방</text></svg>`;
 const POS=["지금의 나","다가오는 흐름","오늘의 조언"];
 let deck=[], picked=[];
 function shuffleDeck(){
