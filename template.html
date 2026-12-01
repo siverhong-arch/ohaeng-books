@@ -26,6 +26,7 @@
 :root{color-scheme:light;--bg:#f3f1ee;--card:#ffffff;--ink:#1d1d22;--sub:#80808a;--line:#ecebe8;--soft:#f7f6f3;--accent:#e2553a;--accent-soft:#fdece7;
 --wood:#2f8a5a;--fire:#e2553a;--earth:#c08a2a;--metal:#7b8494;--water:#2e5da8}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
@@ -146,9 +147,29 @@ details[open] summary::after{transform:rotate(-135deg);top:26px}
 details p{color:var(--sub);font-size:15px;padding:0 0 16px}
 footer{padding:28px 6px 10px;color:var(--sub);font-size:13px}
 footer b{color:var(--ink);font-size:15px}
+/* tarot */
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px;perspective:900px}
+.tc{position:relative;aspect-ratio:2/3;border:0;padding:0;background:none;cursor:pointer;border-radius:10px;transition:transform .2s}
+.tc:not(:disabled):hover{transform:translateY(-4px)}
+.tc:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:3px}
+.tc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s}
+.tc.flip .in{transform:rotateY(180deg)}
+.tc .bk,.tc .ft{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.tc .ft{transform:rotateY(180deg)}
+.tc svg,.tf svg{display:block;width:100%;height:100%}
+.tc .no{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;z-index:2}
+.thint{margin-top:14px;font-size:14px;color:var(--sub);text-align:center}
+.t3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;text-align:center}
+.t3 .tf{aspect-ratio:2/3;border-radius:10px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.14);animation:up .45s ease both}
+.t3>div:nth-child(2) .tf{animation-delay:.08s}.t3>div:nth-child(3) .tf{animation-delay:.16s}
+.pos{display:block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px}
+.tread{margin-top:18px;display:grid;gap:10px}
+.tread .tr{background:var(--soft);border-radius:14px;padding:14px 16px}
+.tread b{display:block;font-size:16px}
+.tread p{font-size:15px;margin-top:4px;color:#3c3a40}
 /* bottom tab */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar nav{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar nav{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:12px;color:var(--sub);font-weight:500}
 .tabbar a.on{color:var(--ink);font-weight:700}
 .tabbar svg{width:24px;height:24px}
@@ -221,6 +242,15 @@ footer b{color:var(--ink);font-size:15px}
     <div id="chart"></div>
   </section>
 
+  <section class="card" id="tarot">
+    <p class="eyebrow">무료 · 오늘의 타로</p>
+    <h2>카드 세 장을 골라 보세요</h2>
+    <p class="desc">마음속으로 궁금한 것을 하나 떠올린 뒤, 끌리는 카드를 눌러 주세요.</p>
+    <div class="tgrid" id="t-grid"></div>
+    <p class="thint" id="t-hint" aria-live="polite"></p>
+    <div id="t-res"></div>
+  </section>
+
   <section class="card" id="products">
     <p class="eyebrow">모두 1만 원 이하</p>
     <h2>오행책방 리포트</h2>
@@ -268,7 +298,8 @@ footer b{color:var(--ink);font-size:15px}
         <label for="o-partner">함께 볼 분 (궁합·가족)</label>
         <textarea id="o-partner" placeholder="예) 김영희 / 여성 / 양력 1987-03-02 / 오후 2시경&#10;한 줄에 한 분씩 적어 주세요."></textarea>
       </div>
-      <label for="o-worry">요즘 가장 궁금한 것</label>
+      <input type="hidden" id="o-cards">
+      <label for="o-worry" id="o-worry-l">요즘 가장 궁금한 것</label>
       <textarea id="o-worry" placeholder="예) 내년에 이직을 해도 될지 궁금해요."></textarea>
       <div class="two">
         <div><label for="o-extra">고민 질문 추가</label><select id="o-extra"><option value="0">추가 안 함</option><option value="1">1개 (+1,000원)</option><option value="2">2개 (+2,000원)</option><option value="3">3개 (+3,000원)</option></select></div>
@@ -311,6 +342,7 @@ footer b{color:var(--ink);font-size:15px}
 <div class="tabbar"><nav>
   <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>홈</a>
   <a href="#free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 4v16M15 4v16M4 12h16"/></svg>무료 사주</a>
+  <a href="#tarot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="10" height="15" rx="2" transform="rotate(-10 8 13)"/><rect x="11" y="4" width="10" height="15" rx="2"/><path d="m16 9 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L13 11.3l2-.3z"/></svg>타로</a>
   <a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15.5 5 3.6-.8 2.4 15.6-3.6.8z"/></svg>리포트</a>
   <a href="#apply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>신청서</a>
 </nav></div>
@@ -342,18 +374,20 @@ const ICON = {
   taste:["#eef6ef","#2f8a5a",'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'],
   match:["#fde9ef","#d64b7a",'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
   full: ["#e9eff9","#2e5da8",'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/>'],
+  tarot:["#efeafb","#6a4fc4",'<rect x="4" y="5" width="11" height="15" rx="2" transform="rotate(-8 9 12)"/><rect x="10" y="4" width="10" height="15" rx="2"/><path d="m15 8.5 1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L12 10.8l2-.3z"/>'],
+  tfree:["#f4eefe","#6a4fc4",'<path d="M12 3l2.2 5.2 5.6.5-4.3 3.7 1.3 5.5L12 15l-4.8 2.9 1.3-5.5L4.2 8.7l5.6-.5z"/>'],
   free: ["#f1f0ee","#55535a",'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 4v16M15 4v16M4 12h16"/>']
 };
 const icon = (id,size=26) => { const [bg,fg,path]=ICON[id]; return `<span class="ic" style="background:${bg};color:${fg}"><svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`; };
 const P = id => PRODUCTS.find(p=>p.id===id);
-const SHORT = {job:"직업·재물운",year:"2027 신년운세",taste:"신년운세 맛보기",match:"궁합",full:"평생 사주",free:"무료 사주"};
+const SHORT = {job:"직업·재물운",year:"2027 신년운세",taste:"신년운세 맛보기",match:"궁합",full:"평생 사주",free:"무료 사주",tarot:"고민 타로",tfree:"오늘의 타로"};
 
 /* ===== 빠른 메뉴 ===== */
-$("quick").innerHTML=["job","year","match","full","taste","free"].map(id=>{const p=P(id);return `<button class="qi" type="button" data-open="${id}">${icon(id)}<span>${SHORT[id]}</span><small>${p.free?"무료":won(p.price)}</small></button>`;}).join("");
+$("quick").innerHTML=["job","year","match","full","tfree","tarot"].map(id=>{const p=P(id);return id==="tfree"?`<a class="qi" href="#tarot">${icon(id)}<span>${SHORT[id]}</span><small>무료</small></a>`:`<button class="qi" type="button" data-open="${id}">${icon(id)}<span>${SHORT[id]}</span><small>${p.free?"무료":won(p.price)}</small></button>`;}).join("");
 
 /* ===== 상품 목록 ===== */
 const job=P("job"); $("f-price").textContent=won(job.price); $("f-coupon").textContent=`단골 쿠폰 쓰면 ${won(job.price-job.coupon)}`;
-$("plist").innerHTML=["year","match","full","taste"].map(id=>{const p=P(id);return `<button class="row" type="button" data-open="${id}">${icon(id)}<span class="tx"><b>${esc(p.name)}${p.season?'<span class="tag">설 전까지</span>':""}</b><span>${esc(p.pages)}${p.people?" · 2인 기준":""}</span></span><span class="pr">${won(p.price)}</span></button>`;}).join("");
+$("plist").innerHTML=["year","match","full","tarot","taste"].map(id=>{const p=P(id);return `<button class="row" type="button" data-open="${id}">${icon(id)}<span class="tx"><b>${esc(p.name)}${p.season?'<span class="tag">설 전까지</span>':""}</b><span>${esc(p.pages)}${p.people?" · 2인 기준":""}</span></span><span class="pr">${won(p.price)}</span></button>`;}).join("");
 
 /* ===== 상세 시트 ===== */
 const sheet=$("sheet"), dim=$("dim"); let lastFocus=null;
@@ -376,6 +410,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&sheet.classList.co
 
 /* ===== 사주 계산 ===== */
 /*__CALC__*/
+/*__TAROT__*/
 function drawChart(name, dateStr, timeStr){
   const r=saju(dateStr,timeStr), labels=["시주","일주","월주","연주"];
   const total=r.cnt.reduce((a,b)=>a+b,0);
@@ -404,7 +439,7 @@ $("calc").addEventListener("submit",e=>{
 /* ===== 신청서 ===== */
 const MBTI="ISTJ ISFJ INFJ INTJ ISTP ISFP INFP INTP ESTP ESFP ENFP ENTP ESTJ ESFJ ENFJ ENTJ".split(" ");
 $("o-mbti").innerHTML+=MBTI.map(t=>`<option>${t}</option>`).join("");
-$("o-prod").innerHTML=["job","year","match","full","taste"].map(id=>{const p=P(id);return `<option value="${p.id}">${esc(p.name)} · ${won(p.price)}</option>`;}).join("");
+$("o-prod").innerHTML=["job","year","match","full","tarot","taste"].map(id=>{const p=P(id);return `<option value="${p.id}">${esc(p.name)} · ${won(p.price)}</option>`;}).join("");
 $("o-prod").value="job";
 const tel=CONFIG.phone.replace(/[^0-9]/g,"");
 if(CONFIG.bank){
@@ -431,6 +466,7 @@ function render(){
   const o=calcOrder();
   $("o-partner-box").classList.toggle("on",!!(o.p.people||o.people>1));
   $("o-time").disabled=$("o-notime").checked;
+  $("o-worry-l").textContent=o.p.id==="tarot"?"타로로 묻고 싶은 고민 (필수)":"요즘 가장 궁금한 것";
   const v=id=>$(id).value.trim();
   const t=$("o-notime").checked?"모름":v("o-time");
   const lines=[
@@ -442,13 +478,14 @@ function render(){
     v("o-mbti")?`MBTI: ${v("o-mbti")}`:null,
     o.people>1?`인원: ${o.people}명`:null,
     v("o-partner")&&$("o-partner-box").classList.contains("on")?`함께 볼 분:\n${v("o-partner")}`:null,
+    o.p.id==="tarot"&&v("o-cards")?`뽑은 카드: ${v("o-cards")}`:null,
     v("o-worry")?`궁금한 것: ${v("o-worry")}`:null,
     v("o-mail")?`PDF 받을 이메일: ${v("o-mail")}`:null,
     v("o-payer")?`입금자명: ${v("o-payer")}`:null,
     o.note.length?`적용: ${o.note.join(", ")}`:null,
     `결제 금액: ${won(o.total)}`
   ].filter(Boolean).join("\n");
-  const filled=["o-name","o-date","o-mail"].some(id=>v(id));
+  const filled=["o-name","o-date","o-mail","o-worry"].some(id=>v(id));
   $("o-sum").classList.toggle("empty",!filled);
   $("o-sum").textContent=filled?lines:"위 신청서를 채우면\n여기에 신청 내용이 정리돼요.";
   $("o-total").textContent=won(o.total);
@@ -468,7 +505,8 @@ function copyText(t){
   return Promise.resolve(legacy());
 }
 $("o-copy").addEventListener("click",async()=>{
-  const miss=[["o-name","이름"],["o-sex","성별"],["o-date","생년월일"],["o-mail","이메일"]].filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
+  const need=$("o-prod").value==="tarot"?[["o-name","이름"],["o-worry","고민"],["o-mail","이메일"]]:[["o-name","이름"],["o-sex","성별"],["o-date","생년월일"],["o-mail","이메일"]];
+  const miss=need.filter(([id])=>!$(id).value.trim()).map(x=>x[1]);
   if(miss.length){$("o-msg").textContent=`${miss.join(", ")}을(를) 먼저 채워 주세요.`;return;}
   if(!($("o-agree").checked&&$("o-privacy").checked)){$("o-msg").textContent="위의 동의 두 가지에 체크해 주세요.";$("consent").scrollIntoView({block:"center"});return;}
   const t=render();
@@ -480,8 +518,11 @@ $("o-copy").addEventListener("click",async()=>{
 });
 document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){ closeSheet(); return; }
+  const tc=e.target.closest(".tc"); if(tc){ pickCard(+tc.dataset.k); return; }
+  if(e.target.closest("#t-again")){ shuffleDeck(); return; }
   const op=e.target.closest("[data-open]");
   if(op){
+    if(op.dataset.cards){ $("o-cards").value=op.dataset.cards; }
     if(op.dataset.fill){ $("o-name").value=$("c-name").value; $("o-cal").value="양력"; $("o-date").value=$("c-date").value;
       $("o-notime").checked=$("c-notime").checked; $("o-time").value=$("c-notime").checked?"":$("c-time").value; render(); }
     openSheet(op.dataset.open); return;
@@ -490,11 +531,12 @@ document.addEventListener("click",e=>{
   if(pk){ $("o-prod").value=pk.dataset.pick; render(); closeSheet(); setTimeout(()=>$("apply").scrollIntoView(),60); }
 });
 /* 아래 탭 표시 */
-const secs=["top","free","products","apply"].map(id=>$(id));
+const secs=["top","free","tarot","products","apply"].map(id=>$(id));
 const tabs=[...document.querySelectorAll(".tabbar a")];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=secs.indexOf(en.target);if(i>=0)tabs.forEach((a,j)=>a.classList.toggle("on",i===j));}});},{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(s=>io.observe(s));
 try{localStorage.removeItem("saju-order");localStorage.removeItem("saju-last");}catch(_){}
+shuffleDeck();
 render();
 }
 </script>
