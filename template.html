@@ -488,7 +488,7 @@ if(CONFIG.bank){
   $("o-where").textContent="복사한 내용을 당근 채팅으로 보내고, 위 계좌로 입금해 주세요.";
 }
 $("o-send").innerHTML=[CONFIG.daangn?`<a class="btn ghost" href="${esc(CONFIG.daangn)}">당근 채팅 열기</a>`:"", tel?`<a class="btn ghost" id="o-sms" href="sms:${tel}">문자로 보내기</a>`:""].join("");
-$("foot").innerHTML=`<b>${esc(CONFIG.brand)}</b><p style="margin-top:6px">${(CONFIG.phone||CONFIG.email)?`문의 ${esc([CONFIG.phone,CONFIG.email].filter(Boolean).join(" · "))}`:"문의는 당근 채팅으로 편하게 남겨 주세요."}</p><p style="margin-top:6px">리포트 풀이는 생성형 AI를 활용해 작성하고 운영자가 검수합니다. 사주·타로 풀이는 재미와 자기 성찰을 위한 참고 자료이며, 의료·법률·투자 조언이 아닙니다.</p>`;
+$("foot").innerHTML=`<b>${esc(CONFIG.brand)}</b><p style="margin-top:4px">운영 · 다섯빛 언니 (사주·타로 리포트 제작)</p><p style="margin-top:6px">${(CONFIG.phone||CONFIG.email)?`문의 ${esc([CONFIG.phone,CONFIG.email].filter(Boolean).join(" · "))}`:"문의는 당근 채팅으로 편하게 남겨 주세요."}</p><p style="margin-top:6px">리포트 풀이는 생성형 AI를 활용해 작성하고 운영자가 검수합니다. 사주·타로 풀이는 재미와 자기 성찰을 위한 참고 자료이며, 의료·법률·투자 조언이 아닙니다.</p>`;
 
 function calcOrder(){
   const p=P($("o-prod").value);
